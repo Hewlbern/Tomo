@@ -56,15 +56,19 @@ Side / back view from its left-rear (leaf ears, sprout and bud, tail leaf):
 
 [![Folitomo from the back, showing the sprout](renders/web/folitomo_03_back_view_bud.jpg)](renders/blender/variants/folitomo/03_back_view_bud.png)
 
+Rear 3/4 with the tail leaf and the sprout in the same frame:
+
+[![Folitomo, rear three-quarter](renders/web/folitomo_05_tail_three_quarter.jpg)](renders/blender/variants/folitomo/05_tail_three_quarter.png)
+
 Clasp close-up: [`renders/blender/variants/folitomo/04_clasp_closeup.png`](renders/blender/variants/folitomo/04_clasp_closeup.png). Blender scene: [`folitomo_fur.blend`](renders/blender/variants/folitomo/folitomo_fur.blend).
 
 - **Leaf ears** (2): 46 × 31 mm green felt (two 1.2 mm layers round a 0.6 mm wire rib, stitched midrib), base tucked 5 mm into the head-ball skin, tilted 40° outward and rolled 32° so the faces turn forward. They ride with the head.
 - **Crown sprout:** felt-covered 1.2 mm wire stem (16 mm, one S-bend), two 15 mm leaves, three sepals and a closed cream-pink felt bud (10 × 10 × 16 mm). Rides with the head. Tip at z ≈ 184 mm.
-- **Tail leaf:** 36 × 22 mm, sewn to the back-left of the ball torso (z 30), far below and behind the arms and the handle.
+- **Tail leaf:** a big pointed leaf on a 9 mm stem, 64 × 38 mm blade (was 36 × 22), sewn to the back-left of the ball torso (azimuth +65°, z 34) and standing out 58° from vertical so it is not buried in the pile. Darker green than the body with pale veins in the renders. It hangs out past the back edge of the tote, far from the arms and the handle.
 - **Leaf-belly patch:** cream pile on the lower belly (z 8–58), a colour change only. Not modelled: the vine accents and the leaf collar of the concept art (a collar would sit in the neck brim that must clear the nodding head).
 - **Soft goods in the SCAD:** `variant="folitomo"` drops the round fleece ears from `soft_head` and adds `fol_ear_L/R`, `fol_sprout`, `fol_bud`, `fol_tail` (all `part=` exports; `bash scripts/build_variant.sh folitomo` writes them to [`stl/variants/folitomo/`](stl/variants/folitomo/)). Felt leaves are not printed.
-- **Checks** ([`results/variants/folitomo/`](results/variants/folitomo/)): `scripts/folitomo_check.py` sweeps the leaf parts through pan ±50°, nod ±15° and both arms 0/30/60° (145 poses, the head corners × arm corners included): **0 mm³ overlap** with any rigid part, sleeve, soft body or the Ø12.5 bag handle; handle ≥ 26.5 mm clear of the leaf ears inside the ±42° / ±10° travel; tail leaf ≥ 10 mm from the shell and clear of both arms through 0–60°. The standard sweep and fit audit were re-run with `TOMO_VARIANT=folitomo` (537 poses, 155,730 pair tests, **0 rigid overlaps**; audit **27/27**; soft-head squash 0 mm). Grip numbers are identical to the default bear (5.79 / 6.10 / 6.45 / 7.40 N on Ø10 / 12.5 / 15 mm handles and a 25 mm strap).
-- **Weight and size:** ≈ **196 g with battery** (+2 g: ≈ 2.2 g of felt, wire and thread added, ≈ 0.2 g of round ears removed; ASSUMED densities, not weighed). Height with the sprout ≈ 184 mm (≈ 162 mm for the orange bear); width across the leaf ears ≈ 109 mm.
+- **Checks** ([`results/variants/folitomo/`](results/variants/folitomo/)): `scripts/folitomo_check.py` sweeps the leaf parts through pan ±50°, nod ±15° and both arms 0/30/60° (145 poses, the head corners × arm corners included): **0 mm³ overlap** with any rigid part, sleeve, soft body or the Ø12.5 bag handle; handle ≥ 26.5 mm clear of the leaf ears inside the ±42° / ±10° travel; tail leaf ≥ 11 mm from the shell, clear of both arms through 0–60° (≥ 95 mm from the handle and groove), and ≥ 32 mm above the tote top (no vertex inside the tote). The standard sweep and fit audit were re-run with `TOMO_VARIANT=folitomo` (537 poses, 155,730 pair tests, **0 rigid overlaps**; audit **27/27**; soft-head squash 0 mm). Grip numbers are identical to the default bear (5.79 / 6.10 / 6.45 / 7.40 N on Ø10 / 12.5 / 15 mm handles and a 25 mm strap).
+- **Weight and size:** ≈ **196.5 g with battery** (+2.5 g: ≈ 2.75 g of felt, wire and thread added, ≈ 0.2 g of round ears removed; ASSUMED densities, not weighed). Height with the sprout ≈ 184 mm (≈ 162 mm for the orange bear); width across the leaf ears ≈ 109 mm.
 - **Trade-offs:** taller than Mirumi (the sprout and ears are floppy felt, so it is only the soft tips that stand proud); the leaves are hand-stitched pieces (a wire end that works loose would be a pin hazard for small children, so cover and tuck every end); the bud sits inside the sepals by design (the two share a stitched seam); the render's leaf veins are a shader, the real leaves have a stitched midrib and printed or embroidered veins are not planned. BOM rows F1–F4 are planned, not purchased.
 
 ## How it works
@@ -331,9 +335,13 @@ Full tables: [`results/fit_audit_table.csv`](results/fit_audit_table.csv), [`res
 
 ## Changelog
 
+### V.01 — Folitomo: clearer tail leaf
+
+- Tail leaf made about twice as large and distinct: 64 × 38 mm pointed blade on a 9 mm stem (was 36 × 22 mm, no stem), azimuth +65°, z 34, standing out 58°; darker green with pale veins. New `leaf(..., P)` tip sharpness, shot `05_tail_three_quarter`, `03_back_view_bud` and 01/02/04 re-rendered. Mass +0.56 g (tail now ≈ 1.0 g; total ≈ 196.5 g). Re-ran `folitomo_check.py` (0 overlaps; tail vs tote, arms, handle, shell) and the standard sweep and audit with `TOMO_VARIANT=folitomo`.
+
 ### V.01 — Folitomo skin variant
 
-- New optional **Folitomo** grass-type skin (`variant="folitomo"`): leaf ears, crown sprout + bud, tail leaf and a cream belly patch, all soft goods. Printed parts, clasp and head mechanism unchanged. `scripts/build_variant.sh`, `scripts/folitomo_check.py`, `TOMO_VARIANT=folitomo` for `sim_v01.py` / `fit_audit.py` (results under `results/variants/folitomo/`), `render_blender.py --variant folitomo`; new renders in `renders/blender/variants/folitomo/`. ≈196 g with battery (+2 g), 184 mm tall. 0 mm³ leaf overlaps, standard sweep 0 rigid overlaps in 537 poses, audit 27/27. BOM F1–F4 (planned, not purchased).
+- New optional **Folitomo** grass-type skin (`variant="folitomo"`): leaf ears, crown sprout + bud, tail leaf and a cream belly patch, all soft goods. Printed parts, clasp and head mechanism unchanged. `scripts/build_variant.sh`, `scripts/folitomo_check.py`, `TOMO_VARIANT=folitomo` for `sim_v01.py` / `fit_audit.py` (results under `results/variants/folitomo/`), `render_blender.py --variant folitomo`; new renders in `renders/blender/variants/folitomo/`. ≈196.5 g with battery (+2.5 g), 184 mm tall. 0 mm³ leaf overlaps, standard sweep 0 rigid overlaps in 537 poses, audit 27/27. BOM F1–F4 (planned, not purchased).
 
 ### V.01 — no fur slot
 

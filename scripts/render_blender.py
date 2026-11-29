@@ -1771,7 +1771,7 @@ def main():
     HERO = ((-4, -22, BAG_TOP + 76), (230, -560, 60), 56)        # front 3/4 from the left, paws clasped under the chin
     if FOL:                                                       # leaves + sprout reach z ≈ 183: aim higher, a touch wider
         HERO = ((-4, -22, BAG_TOP + 86), (230, -560, 60), 54)
-    COLLV = ((10, -20, BAG_TOP + 98), (190, -330, 50), 62)      # Folitomo: leaf collar close-up from the left-front
+    COLLV = ((0, -10, BAG_TOP + 92), (250, -270, 150), 58)      # Folitomo: leaf collar close-up from the left-front
     TAILV = ((20, 30, BAG_TOP + 84), (300, 320, 120), 50)       # Folitomo 3/4 rear: big tail leaf and the crown sprout both in frame
     BACKV = ((10, 10, BAG_TOP + 88), (380, 300, 90), 56)         # Folitomo: side/back 3/4 from the critter's left-rear (bud, ears, tail leaf)
     CLASP = ((0, -56, BAG_TOP + 84), (210, -300, 30), 70)        # clasp close-up: paws round the handle, face above

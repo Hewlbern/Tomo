@@ -99,7 +99,7 @@
   "poses": 537,
   "pair_tests": 155730,
   "aabb_passed_to_boolean": 30039,
-  "seconds": 1812.6,
+  "seconds": 327.4,
   "head_yaw_range": [
    -50,
    50,

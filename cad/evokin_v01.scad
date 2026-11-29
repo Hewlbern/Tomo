@@ -27,6 +27,7 @@ part = "assembly";
 // SKIN VARIANT (soft goods only; printed shell, head mechanism and clasp are identical): "orange" = default v3 bear,
 // "folitomo" = grass-type skin: leaf ears + crown sprout + tail leaf in felt (see the FOLITOMO section below).
 variant = "orange";
+leaf = 0;     // index into COL_IDX for part="fol_collar_leaf" (one Folitomo collar leaf per export, used by the Blender build)
 yaw = 0;
 tilt = 0;     // deg, + = nose down (nod)
 armL = 0;     // deg opening, 0 = hugging (rest stop)
@@ -578,11 +579,12 @@ module plush_ears() if(variant!="folitomo") for(sx=[-1,1]) translate([sx*EAR_C[0
 // The lower edge is a soft brim: inside it is undercut to r = neck skin + 1 mm up to z 107, then back to the egg by z 118,
 // so when the head nods ±10° the brim swings over the neck fur and never pinches against the rigid torso rim.
 NECK_CLR_R=eggr(SEAM_Z)+FUR_SKIN+1.0;
+HEM_Z=(variant=="folitomo")?SEAM_Z+7:SEAM_Z+2;
 module soft_head_rest() difference(){
   union(){ rotate_extrude($fn=96) polygon(concat([[0,SEAM_Z]],[for(z=[SEAM_Z:1:HB_Z+HB_B]) [head_soft_r(z),z]],[[0,HB_Z+HB_B]])); plush_ears(); }
   begg(0);
   rotate_extrude($fn=96) polygon([[0,SEAM_Z-1],[NECK_CLR_R,SEAM_Z-1],[NECK_CLR_R,SEAM_Z+6],[eggr(SEAM_Z+17)+0.2,SEAM_Z+17],[0,SEAM_Z+17]]);
-  below(SEAM_Z+2);   // brim hem 2 mm above the seam: clears the shoulder-ear tops (z 92.4) at yaw ±42 + nod 10
+  below(HEM_Z);   // brim hem (default 2 mm above the seam; Folitomo: 7 mm, so the leaf collar fits under the brim at +-10 deg nod): clears the shoulder-ear tops (z 92.4) at yaw ±42 + nod 10
 }
 module soft_head() head_pose() soft_head_rest();
 
@@ -621,6 +623,35 @@ module fol_tail() rotate([0,0,TAIL_AZ]) translate([tail_r(),0,TAIL_Z]) rotate([0
   hull(){ sphere(r=1.5,$fn=16); translate([0,0,TAIL_STEM]) sphere(r=1.3,$fn=16); }          // short stem
   translate([0,0,TAIL_STEM-1]) leaf(TAIL_L,TAIL_W,3.2,TAIL_CURL,18,1.25);
 }
+
+/* ---- FOLITOMO LEAF COLLAR (soft goods, BODY side, static): a loose ruff of small felt leaves round the head-body join that hides
+   the neck seam. It is sewn to the BODY skin (a 12 mm felt strip under the leaf roots in the back arc), never to the head, so the
+   head pans +-42 and nods +-10 inside/over it. Leaf roots sit on the neck skin (r ~ 50) at z 88..95, just under the head brim
+   (hem z 103; the front brim dips to z ~ 93 at +10 deg nod), and every leaf is angled out and DOWN, with the leaf face turned up/out.
+   Size, droop, roll and height vary leaf to leaf (deterministic jitter), biggest and droopiest at the back, small and flat at the
+   front where the head brim dips, the arms and shoulder caps (z up to 90) sit, and the bag handle / strap climbs the groove (a gap of
+   +-COL_GAP deg at the front centre; the leaves either side are short and flat, and flex aside if the strap pushes them). ---- */
+COL_N=24; COL_GAP=18; COL_RB=50.3;
+function wrapa(x)=((x+180)%360+360)%360-180;
+function col_a(i)=360*(i+0.5)/COL_N-90;                       // azimuth of slot i (front centre = -90 is a gap between slots)
+function col_f(a)=min(1,max(0,1-abs(wrapa(a+90))/100));      // 1 = front centre, 0 = straight back
+function col_ok(i)=abs(wrapa(col_a(i)+90))>=COL_GAP;
+COL_IDX=[for(i=[0:COL_N-1]) if(col_ok(i)) i];
+function jit(i,k)=sin(i*47.3+k*131.7);                        // deterministic jitter in -1..1
+// shoulder factor: 1 over the two shoulder caps (az -35 and -145), where leaves must stay above the cap tops (z 90)
+function col_sh(a)=max(0,1-min(abs(wrapa(a+35)),abs(wrapa(a+145)))/28);
+function col_L(i)=let(a=col_a(i),f=col_f(a)) (28-12*f-4*col_sh(a))*(1+0.18*jit(i,1))*((abs(wrapa(a+90))<30)?0.78:1);   // the two leaves beside the front gap are trimmed short (strap)
+function col_W(i)=col_L(i)*(0.56+0.05*jit(i,2));
+function col_drop(i)=let(a=col_a(i),f=col_f(a)) (56-32*f-52*col_sh(a))+6*jit(i,3);   // droop below horizontal (deg)
+function col_z(i)=let(a=col_a(i),f=col_f(a)) 95-3*f+1.0*jit(i,4)+2.3*col_sh(a);
+function col_roll(i)=90+14*jit(i,5);
+module col_leaf(i) let(a=col_a(i)) rotate([0,0,a]) translate([COL_RB,0,col_z(i)]) rotate([0,90+col_drop(i),0]) rotate([0,0,col_roll(i)])
+  leaf(col_L(i),col_W(i),1.6,4+0.1*col_L(i),12,1.15);
+module fol_collar_band() intersection(){      // 12 mm felt strip under the leaf roots, back arc only (the front leaves sit directly on the skin)
+  rotate_extrude($fn=96) translate([COL_RB-1.2,93]) square([2.2,5]);
+  rotate([0,0,0]) union(){ for(a=[-20:5:200]) rotate([0,0,a]) translate([COL_RB-3,-3,92]) cube([8,6,8]); }
+}
+module fol_collar() { for(i=COL_IDX) col_leaf(i); fol_collar_band(); }
 // everything the variant adds, posed with the head (ears + sprout + bud) or fixed (tail), for checks and renders
 module fol_head_parts() head_pose() { fol_ear(1); fol_ear(-1); fol_sprout(); fol_bud(); }
 // torso fur envelope (4 mm), with the belly groove
@@ -669,6 +700,9 @@ else if(part=="sleeve_proxy_L") sleeve_proxy("L"); else if(part=="sleeve_proxy_R
 else if(part=="fur_proxy_torso") fur_proxy_torso();
 else if(part=="soft_body") soft_body();
 else if(part=="soft_head") soft_head();
+else if(part=="fol_collar") fol_collar(); else if(part=="fol_collar_band") fol_collar_band();
+else if(part=="fol_collar_n") { echo(COL_LEAVES=len(COL_IDX)); cube(1); }
+else if(part=="fol_collar_leaf") col_leaf(COL_IDX[leaf]);
 else if(part=="fol_ear_L") fol_ear(1); else if(part=="fol_ear_R") fol_ear(-1);
 else if(part=="fol_sprout") fol_sprout(); else if(part=="fol_bud") fol_bud(); else if(part=="fol_tail") fol_tail();
 else if(part=="coupon") coupon();

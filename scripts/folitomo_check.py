@@ -17,8 +17,12 @@ TILT_AX = np.array([0, 6.0, 119.0])
 R_AX = gg.eggr(78) + 8.5; HX = R_AX * math.cos(math.radians(-35)); HY = R_AX * math.sin(math.radians(-35))
 HL = np.array([HX, HY, 0.0]); HR = np.array([-HX, HY, 0.0])
 ld = lambda p: trimesh.load(p)
+import glob
+COL_N_LIST = sorted(glob.glob(V + "collar/leaf_*.stl"))
 HEADV = {n: ld(V + n + ".stl") for n in ("fol_ear_L", "fol_ear_R", "fol_sprout", "fol_bud")}
 TAIL = ld(V + "fol_tail.stl")
+COLLAR = ld(V + "fol_collar.stl")          # leaf collar: BODY side, static (sewn to the neck skin, not the head)
+SOFTHEAD = ld(V + "soft_head.stl")          # head-ball padding + skin of the variant (the head fur, pile not included)
 RIG = "torso_front torso_back tray yaw_collar yaw_retainer_A yaw_retainer_B yaw_coupler yaw_thrust_washer neck_turret tilt_hub head_back head_front arm_L arm_R paw_pad_L paw_pad_R".split()
 REF = "dummy_servo_yaw dummy_servo_tilt dummy_horn_yaw dummy_horn_tilt dummy_cam sleeve_proxy_L sleeve_proxy_R fur_proxy_torso soft_body".split()
 sys.path.insert(0, "scripts"); from stl_paths import stl_path
@@ -73,6 +77,29 @@ for (y, t, aL, aR) in poses:
             if not ov(hm.bounds, pm.bounds): continue
             nbool += 1; v = inter(hm, pm)
             if v > TOL: rows.append(dict(yaw=y, tilt=t, armL=aL, armR=aR, a=n, b=p, vol_mm3=round(v, 3)))
+# leaf collar (static, body side) vs the head (rigid + soft head ball) across the pan/nod sweep, and vs everything posed
+col_rows = []; col_head_min = 1e9; col_head_worst = None; col_handle = handle_clear(COLLAR, 1)
+for (y, t, aL, aR) in poses:
+    if (aL or aR) and not (y in (-42.0, 42.0, 0.0)): pass
+    sh = SOFTHEAD.copy(); sh.apply_transform(HT(y, t))
+    npairs += 1
+    if ov(COLLAR.bounds, sh.bounds):
+        nbool += 1; v = inter(COLLAR, sh)
+        if v > TOL: col_rows.append(dict(yaw=y, tilt=t, armL=aL, armR=aR, b="soft_head", vol_mm3=round(v, 3)))
+    for p, pm in M.items():
+        if p in ("soft_body", "fur_proxy_torso"): continue
+        pm = pose(M[p], p, y, t, aL, aR)
+        npairs += 1
+        if not ov(COLLAR.bounds, pm.bounds): continue
+        nbool += 1; v = inter(COLLAR, pm)
+        if v > TOL: col_rows.append(dict(yaw=y, tilt=t, armL=aL, armR=aR, b=p, vol_mm3=round(v, 3)))
+col_clr = {}
+for (y, t, aL, aR) in ((0, 0, 0, 0), (0, 10, 0, 0), (0, -10, 0, 0), (42, 10, 0, 0), (-42, 10, 0, 0), (42, -10, 0, 0), (-42, -10, 0, 0), (0, 0, 60, 60), (0, 10, 60, 60), (42, 10, 60, 60), (-42, 10, 60, 60)):
+    sh = SOFTHEAD.copy(); sh.apply_transform(HT(y, t)); row = {"soft_head": round(mindist(COLLAR, sh, 6000), 2)}
+    for p in ("head_front", "head_back", "arm_L", "arm_R", "paw_pad_L", "paw_pad_R", "sleeve_proxy_L", "sleeve_proxy_R", "torso_front", "neck_turret"):
+        row[p] = round(mindist(COLLAR, pose(M[p], p, y, t, aL, aR), 6000), 2)
+    col_clr[f"yaw{y}_tilt{t}_armL{aL}_armR{aR}"] = row
+col_by_design = {p: round(inter(COLLAR, M[p]), 2) for p in ("soft_body", "fur_proxy_torso")}
 # tail leaf (static) vs the arms through the whole arm travel and everything else
 tail_rows = []
 for aL in np.arange(-5, 70.01, 5.0):
@@ -126,9 +153,12 @@ for n in ("fol_ear_L", "fol_ear_R"): mass[n] = 2 * face(HEADV[n]) * FELT_G_MM2 +
 mass["fol_sprout"] = 2 * face(HEADV["fol_sprout"]) * 0.45 * FELT_G_MM2 + 24 * WIRE_G_MM["stem"] + 0.1
 mass["fol_bud"] = HEADV["fol_bud"].area * FELT_G_MM2 + HEADV["fol_bud"].volume * 15e-6 + 0.05
 mass["fol_tail"] = 2 * face(TAIL) * FELT_G_MM2 + 80 * WIRE_G_MM["ear"] + 0.15
+col_leaf_g = [2 * (ld(f).area / 2.0) * FELT_G_MM2 + 0.04 for f in COL_N_LIST]
+BAND = ld(V + "fol_collar_band.stl"); band_g = 2 * (BAND.volume / 2.2) * FELT_G_MM2 + 0.05
+mass["fol_collar"] = sum(col_leaf_g) + band_g
 added = sum(mass.values())
 removed = 2 * 2 * math.pi * ((12 * 5.5) ** 1.6 + (12 * 11) ** 1.6 + (5.5 * 11) ** 1.6) ** (1 / 1.6) / 3 * FLEECE_G_MM2 / 2 + 2 * (4 / 3 * math.pi * 12 * 5.5 * 11) * 15e-6   # 2 ellipsoid ears: fleece (one layer) + fill
-mass_out = dict(added_g={k: round(v, 2) for k, v in mass.items()}, added_total_g=round(added, 2), removed_round_ears_g=round(removed, 2),
+mass_out = dict(collar_leaves=len(COL_N_LIST), collar_strip_g=round(band_g, 2), added_g={k: round(v, 2) for k, v in mass.items()}, added_total_g=round(added, 2), removed_round_ears_g=round(removed, 2),
                 net_change_g=round(added - removed, 2), default_bear_with_battery_g=194.0, folitomo_with_battery_g=round(194.0 + added - removed, 1),
                 note="ASSUMED densities (felt 180 g/m2 at 1.2 mm, wire 2.2 / 8.8 mg/mm); cream belly patch is a pile colour change, no mass; weigh the first build.")
 size = dict(total_height_mm=round(float(max(HEADV[n].bounds[1][2] for n in HEADV)), 1), default_bear_height_mm=162.0,
@@ -139,9 +169,9 @@ out = dict(variant=VAR, tolerance_mm3=TOL, poses=len(poses), pair_tests=npairs, 
            pose_grid="yaw -50..50 step 2 and tilt -15..15 step 2.5 singly; yaw {-47,-42,-21,0,21,42,47} x tilt {-12,-10,-5,0,5,10,12}; arms {0,30,60}^2 at 5 head corners; tail leaf: both arms -5..70 step 5",
            head_leaf_overlaps_in_soft_travel=all_in, head_leaf_overlaps_all=rows, tail_leaf_overlaps=tail_rows,
            tail_leaf_vs_soft_body_mm3_by_design=round(sb_tail, 3), leaf_vs_leaf_mm3=lv,
-           min_clearance_mm=clr, mass=mass_out, size=size, tail_clearance_mm=tail_clr,
+           min_clearance_mm=clr, collar=dict(overlaps=col_rows, clearance_mm=col_clr, to_handle_mm=round(col_handle, 2), vs_soft_body_and_fur_proxy_mm3_by_design=col_by_design, leaves=len(COL_N_LIST), strip=True), mass=mass_out, size=size, tail_clearance_mm=tail_clr,
            worst_handle_clearance_mm=dict(value=round(worst_handle, 2), at=dict(zip(("yaw", "tilt", "armL", "armR", "part"), worst_handle_pose))),
            note="Leaves are 1.2 mm felt on a 0.6 mm wire rib: a brush would only bend them. The handle is the Ø12.5 tube of the renders (scripts/handle_path.py). Leaf bases are tucked into the head-ball / body skin on purpose (not counted).")
-out["ok"] = (not all_in) and (not tail_rows) and worst_handle >= MIN_CLR
+out["ok"] = (not all_in) and (not tail_rows) and (not col_rows) and worst_handle >= MIN_CLR and col_handle >= 1.0
 json.dump(out, open(f"{OUT}/folitomo_check.json", "w"), indent=1, default=float)
 print(json.dumps({k: out[k] for k in ("poses", "pair_tests", "head_leaf_overlaps_in_soft_travel", "tail_leaf_overlaps", "worst_handle_clearance_mm", "tail_clearance_mm", "leaf_vs_leaf_mm3", "ok", "seconds")}, indent=1, default=float))

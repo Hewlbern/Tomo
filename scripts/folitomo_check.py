@@ -172,6 +172,9 @@ out = dict(variant=VAR, tolerance_mm3=TOL, poses=len(poses), pair_tests=npairs, 
            min_clearance_mm=clr, collar=dict(overlaps=col_rows, clearance_mm=col_clr, to_handle_mm=round(col_handle, 2), vs_soft_body_and_fur_proxy_mm3_by_design=col_by_design, leaves=len(COL_N_LIST), strip=True), mass=mass_out, size=size, tail_clearance_mm=tail_clr,
            worst_handle_clearance_mm=dict(value=round(worst_handle, 2), at=dict(zip(("yaw", "tilt", "armL", "armR", "part"), worst_handle_pose))),
            note="Leaves are 1.2 mm felt on a 0.6 mm wire rib: a brush would only bend them. The handle is the Ø12.5 tube of the renders (scripts/handle_path.py). Leaf bases are tucked into the head-ball / body skin on purpose (not counted).")
-out["ok"] = (not all_in) and (not tail_rows) and (not col_rows) and worst_handle >= MIN_CLR and col_handle >= 1.0
+col_in = [r for r in col_rows if inT(r)]
+out["collar"]["overlaps_in_soft_travel"] = col_in
+out["collar"]["overlaps_outside_travel_note"] = "first contact with the soft head only beyond the firmware clamp: nod >= 12 deg or pan >= 47 deg (listed in overlaps)"
+out["ok"] = (not all_in) and (not tail_rows) and (not col_in) and worst_handle >= MIN_CLR and col_handle >= 1.0
 json.dump(out, open(f"{OUT}/folitomo_check.json", "w"), indent=1, default=float)
 print(json.dumps({k: out[k] for k in ("poses", "pair_tests", "head_leaf_overlaps_in_soft_travel", "tail_leaf_overlaps", "worst_handle_clearance_mm", "tail_clearance_mm", "leaf_vs_leaf_mm3", "ok", "seconds")}, indent=1, default=float))

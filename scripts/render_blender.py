@@ -173,7 +173,7 @@ def parse_args():
     p.add_argument("--preview", action="store_true")
     p.add_argument("--final", action="store_true")
     p.add_argument("--shot", default="all",
-                   choices=["all", "hero_hug", "arms_open", "clasp_closeup", "cutaway", "back_view", "tail_view"])
+                   choices=["all", "hero_hug", "arms_open", "clasp_closeup", "cutaway", "back_view", "tail_view", "collar_closeup"])
     p.add_argument("--variant", default="orange", choices=["orange", "folitomo"])
     p.add_argument("--samples", type=int, default=0)
     p.add_argument("--width", type=int, default=0)
@@ -1128,6 +1128,14 @@ def build_folitomo(objs, mats, preview):
     """Felt leaves + sprout (imported from the variant STLs) and the belly-patch colour wiring."""
     for name, fn in FOL_PARTS.items():
         objs[name] = import_stl(resolve_stl(fn), name)
+    # leaf collar: one object per leaf (own PCA frame for its veins), pale fresh green, static on the BODY (not in HEAD_PARTS)
+    mats["felt_collar"] = mat_felt_leaf("FeltCollar", (140, 200, 96), (84, 150, 60))
+    mats["felt_collar_band"] = mat_felt_leaf("FeltCollarBand", (120, 184, 84), (84, 150, 60), veins=False)
+    for k, f in enumerate(sorted((STL / "variants" / VARIANT / "collar").glob("leaf_*.stl"))):
+        o = import_stl(f, f"fol_collar_{k:02d}")
+        leaf_uv(o); assign(o, mats["felt_collar"]); objs[o.name] = o
+    objs["fol_collar_band"] = import_stl(resolve_stl("fol_collar_band.stl"), "fol_collar_band")
+    assign(objs["fol_collar_band"], mats["felt_collar_band"])
     leaf_mat = mat_felt_leaf("FeltLeaf", (84, 150, 42), (50, 108, 28))
     mats["felt_leaf"] = leaf_mat
     mats["felt_stem"] = mat_felt_leaf("FeltStem", (78, 142, 40), (50, 108, 28), veins=False)
@@ -1751,7 +1759,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     # save an unposed-ready blend once the studio is up (will re-save after)
     tag = "preview" if preview else "final"
-    shots = (["hero_hug", "arms_open", "back_view", "tail_view", "clasp_closeup"] if FOL else ["hero_hug", "arms_open", "clasp_closeup", "cutaway"]) if args.shot == "all" else [args.shot]
+    shots = (["hero_hug", "arms_open", "back_view", "tail_view", "clasp_closeup", "collar_closeup"] if FOL else ["hero_hug", "arms_open", "clasp_closeup", "cutaway"]) if args.shot == "all" else [args.shot]
     props = make_handle_and_bag()
     CAM0 = ((0, -10, 72), (240, -460, 158), 80)
 
@@ -1763,6 +1771,7 @@ def main():
     HERO = ((-4, -22, BAG_TOP + 76), (230, -560, 60), 56)        # front 3/4 from the left, paws clasped under the chin
     if FOL:                                                       # leaves + sprout reach z ≈ 183: aim higher, a touch wider
         HERO = ((-4, -22, BAG_TOP + 86), (230, -560, 60), 54)
+    COLLV = ((10, -20, BAG_TOP + 98), (190, -330, 50), 62)      # Folitomo: leaf collar close-up from the left-front
     TAILV = ((20, 30, BAG_TOP + 84), (300, 320, 120), 50)       # Folitomo 3/4 rear: big tail leaf and the crown sprout both in frame
     BACKV = ((10, 10, BAG_TOP + 88), (380, 300, 90), 56)         # Folitomo: side/back 3/4 from the critter's left-rear (bud, ears, tail leaf)
     CLASP = ((0, -56, BAG_TOP + 84), (210, -300, 30), 70)        # clasp close-up: paws round the handle, face above
@@ -1792,12 +1801,24 @@ def main():
                 mx.inputs["B"].default_value = srgb_lin(cols[mx["cream_key"]])
 
     _PAL = "green" if FOL else "orange"
-    SHOT_PALETTE = {"hero_hug": _PAL, "arms_open": _PAL, "clasp_closeup": _PAL, "cutaway": _PAL, "back_view": _PAL, "tail_view": _PAL}
+    SHOT_PALETTE = {"hero_hug": _PAL, "arms_open": _PAL, "clasp_closeup": _PAL, "cutaway": _PAL, "back_view": _PAL, "tail_view": _PAL, "collar_closeup": _PAL}
     for shot in shots:
         set_palette(SHOT_PALETTE[shot])
         show_props(False)
         GLOBAL[0] = None
         set_camera(*CAM0)
+        if shot == "collar_closeup":
+            GLOBAL[0] = seat_matrix()
+            apply_pose_v2(objs, yaw=-14, arm_l=HUG_OPEN_L, arm_r=HUG_OPEN_R, tilt=4)
+            show_props(True)
+            set_cutters(objs, False)
+            set_mode_hero(objs)
+            set_camera(*COLLV)
+            path = OUT / ("06_neck_collar_closeup_preview.png" if preview else "06_neck_collar_closeup.png")
+            shift_lights(BAG_TOP)
+            render_shot(path)
+            shift_lights(-BAG_TOP)
+            continue
         if shot in ("back_view", "tail_view"):
             GLOBAL[0] = seat_matrix()
             apply_pose_v2(objs, yaw=24 if shot == "back_view" else 0, arm_l=HUG_OPEN_L, arm_r=HUG_OPEN_R, tilt=4)

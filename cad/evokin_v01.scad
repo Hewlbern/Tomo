@@ -593,14 +593,14 @@ module soft_head() head_pose() soft_head_rest();
      outward and rolled 32 deg so the faces turn toward the front. They ride with the head (pan +-42, nod +-10).
    * CROWN SPROUT on the head crown: a felt-covered 1.2 mm wire stem (16 mm, one S-bend), two 15 mm leaves, three small sepals
      and a closed cream-pink bud (stuffed felt 10 x 10 x 16 mm). Rides with the head.
-   * TAIL LEAF at the back-left of the ball torso (azimuth +55 deg, z 30), 36 x 22 mm, sewn to the body skin, well behind and
-     below the arms and the handle. No effect on the clasp.
+   * TAIL LEAF at the back-left of the ball torso (azimuth +65 deg, z 34): 64 x 38 mm pointed blade on a 9 mm stem, standing out
+     58 deg from vertical, sewn to the body skin, well behind and below the arms and the handle. No effect on the clasp.
    * Cream LEAF-BELLY PATCH is a colour change of the pile on the lower belly (z 8..58), not geometry.
    Keep every leaf stiff only at its rib: the tips are floppy felt, so a handle or strap that brushes one just bends it. */
-function leafw(u,W)= (W/2)*pow(sin(180*pow(u,0.7)),0.9);
+function leafw(u,W,P=0.9)= (W/2)*pow(sin(180*pow(u,0.7)),P);   // P > 1 = sharper, pointed tip
 // one leaf along +z (length L), width along x, thickness T along y, curled toward +y by CURL mm at the tip
-module leaf(L=38,W=26,T=3,CURL=5,N=14) for(i=[0:N-1]) hull() for(k=[i,i+1]) let(u=max(0.02,k/N))
-  translate([0,CURL*u*u,u*L]) cube([max(0.3,2*leafw(u,W)),T,0.2],center=true);
+module leaf(L=38,W=26,T=3,CURL=5,N=14,P=0.9) for(i=[0:N-1]) hull() for(k=[i,i+1]) let(u=max(0.02,k/N))
+  translate([0,CURL*u*u,u*L]) cube([max(0.3,2*leafw(u,W,P)),T,0.2],center=true);
 FEAR_L=46; FEAR_W=31; FEAR_B=[26,-4,146]; FEAR_TILT=40; FEAR_ROLL=32;
 module fol_ear(sx) translate([sx*FEAR_B[0],FEAR_B[1],FEAR_B[2]]) rotate([0,sx*FEAR_TILT,0]) rotate([0,0,sx*FEAR_ROLL]) leaf(FEAR_L,FEAR_W,3,5);
 SPR_B=[0,4,153.5]; SPR_H=16;                                         // sprout base (3 mm inside the crown skin) and stem height
@@ -612,9 +612,15 @@ module fol_sprout_leaves(){
 }
 module fol_sprout() { fol_stem(); fol_sprout_leaves(); }
 module fol_bud() translate(spr_p(1)+[0,0,5.5]) scale([5,5,8]) sphere(r=1,$fn=32);
-TAIL_AZ=55; TAIL_Z=30; TAIL_L=36; TAIL_W=22; TAIL_TILT=55; TAIL_ROLL=35;
+// TAIL LEAF (v2, "make the tail more clear"): a big pointed leaf on a short stem, standing out from the back-left of the ball torso
+// instead of lying in the fur: 64 x 38 mm blade (was 36 x 22), 9 mm felt-wrapped wire stem, tilted 58 deg out from vertical along azimuth +65 deg
+// (back-left), base at z 34, rolled 20 deg so the face turns toward the rear-left, curled 6 mm. Darker green than the body, pale veins.
+TAIL_AZ=65; TAIL_Z=34; TAIL_STEM=9; TAIL_L=64; TAIL_W=38; TAIL_TILT=58; TAIL_ROLL=20; TAIL_CURL=6;
 function tail_r()=ball_r(TAIL_Z)-3;
-module fol_tail() rotate([0,0,TAIL_AZ]) translate([tail_r(),0,TAIL_Z]) rotate([0,TAIL_TILT,0]) rotate([0,0,TAIL_ROLL]) leaf(TAIL_L,TAIL_W,3,4);
+module fol_tail() rotate([0,0,TAIL_AZ]) translate([tail_r(),0,TAIL_Z]) rotate([0,TAIL_TILT,0]) rotate([0,0,TAIL_ROLL]) {
+  hull(){ sphere(r=1.5,$fn=16); translate([0,0,TAIL_STEM]) sphere(r=1.3,$fn=16); }          // short stem
+  translate([0,0,TAIL_STEM-1]) leaf(TAIL_L,TAIL_W,3.2,TAIL_CURL,18,1.25);
+}
 // everything the variant adds, posed with the head (ears + sprout + bud) or fixed (tail), for checks and renders
 module fol_head_parts() head_pose() { fol_ear(1); fol_ear(-1); fol_sprout(); fol_bud(); }
 // torso fur envelope (4 mm), with the belly groove

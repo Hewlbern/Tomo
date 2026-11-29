@@ -104,6 +104,18 @@ for a in (0, 60):
     for p in ("arm_L", "arm_R", "sleeve_proxy_L", "sleeve_proxy_R", "torso_back"):
         tail_clr[f"{p}_at_arms_{a}"] = round(mindist(TAIL, pose(M[p], p, 0, 0, a, a)), 2)
 tail_clr["tail_to_handle"] = round(handle_clear(TAIL, 1), 2)
+# sitting on the tote (as rendered): robot frame -> world is translate(0,0,BAG_TOP) @ Rx(-LEAN); the tote is the box y -54..46, z 0..BAG_TOP, x wide
+BAG_TOP = 96.0; LEAN = math.degrees(math.atan2(-gg.U[1], gg.U[2]))
+Msit = trimesh.transformations.translation_matrix([0, 0, BAG_TOP]) @ Rm(np.radians(-LEAN), [1, 0, 0], [0, 0, 0])
+tw = trimesh.transform_points(TAIL.vertices, Msit)
+inbox = (tw[:, 1] > -54) & (tw[:, 1] < 46) & (tw[:, 2] < BAG_TOP)
+tail_clr["sitting_on_tote"] = dict(lean_deg=round(LEAN, 2), tail_lowest_world_z_mm=round(float(tw[:, 2].min()), 2), bag_top_z_mm=BAG_TOP,
+    vertices_inside_tote=int(inbox.sum()), clearance_above_tote_top_where_over_tote_mm=round(float((tw[(tw[:, 1] > -54) & (tw[:, 1] < 46), 2] - BAG_TOP).min()), 2) if ((tw[:, 1] > -54) & (tw[:, 1] < 46)).any() else None,
+    tail_max_back_reach_y_mm=round(float(tw[:, 1].max()), 2), note="the tail hangs out past the back edge of the tote (tote back face y=46); no vertex is inside the tote box")
+tail_clr["bag_handle_and_strap"] = "tail_to_handle above is to the Ø12.5 handle centre line less its radius; the 25 mm flat strap runs up the front groove, the tail is behind the torso"
+# hanging free by the handle (upright, no lean): tail vs the groove line
+hang = TAIL.vertices - gg.FR; hang_t = hang @ gg.U; hang_d = np.linalg.norm(hang - np.outer(hang_t, gg.U), axis=1)
+tail_clr["hanging_on_strap_min_distance_to_groove_axis_mm"] = round(float(hang_d.min()), 2)
 # ---- weight change vs the default orange bear (soft goods, ASSUMED densities, not weighed)
 FELT_G_MM2 = 180e-6        # 1.2 mm craft felt, ~180 g/m2 (ASSUMED)
 WIRE_G_MM = {"ear": 0.0022, "stem": 0.0088}   # 0.6 mm steel 2.2 mg/mm, 1.2 mm steel/brass 8.8 mg/mm (ASSUMED)
@@ -113,7 +125,7 @@ mass = {}
 for n in ("fol_ear_L", "fol_ear_R"): mass[n] = 2 * face(HEADV[n]) * FELT_G_MM2 + 55 * WIRE_G_MM["ear"] + 0.1
 mass["fol_sprout"] = 2 * face(HEADV["fol_sprout"]) * 0.45 * FELT_G_MM2 + 24 * WIRE_G_MM["stem"] + 0.1
 mass["fol_bud"] = HEADV["fol_bud"].area * FELT_G_MM2 + HEADV["fol_bud"].volume * 15e-6 + 0.05
-mass["fol_tail"] = 2 * face(TAIL) * FELT_G_MM2 + 30 * WIRE_G_MM["ear"] + 0.1
+mass["fol_tail"] = 2 * face(TAIL) * FELT_G_MM2 + 80 * WIRE_G_MM["ear"] + 0.15
 added = sum(mass.values())
 removed = 2 * 2 * math.pi * ((12 * 5.5) ** 1.6 + (12 * 11) ** 1.6 + (5.5 * 11) ** 1.6) ** (1 / 1.6) / 3 * FLEECE_G_MM2 / 2 + 2 * (4 / 3 * math.pi * 12 * 5.5 * 11) * 15e-6   # 2 ellipsoid ears: fleece (one layer) + fill
 mass_out = dict(added_g={k: round(v, 2) for k, v in mass.items()}, added_total_g=round(added, 2), removed_round_ears_g=round(removed, 2),

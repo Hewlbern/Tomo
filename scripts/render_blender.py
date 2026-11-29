@@ -173,7 +173,7 @@ def parse_args():
     p.add_argument("--preview", action="store_true")
     p.add_argument("--final", action="store_true")
     p.add_argument("--shot", default="all",
-                   choices=["all", "hero_hug", "arms_open", "clasp_closeup", "cutaway", "back_view"])
+                   choices=["all", "hero_hug", "arms_open", "clasp_closeup", "cutaway", "back_view", "tail_view"])
     p.add_argument("--variant", default="orange", choices=["orange", "folitomo"])
     p.add_argument("--samples", type=int, default=0)
     p.add_argument("--width", type=int, default=0)
@@ -1018,7 +1018,7 @@ def leaf_uv(obj, name="veinuv"):
     me.update()
 
 
-def mat_felt_leaf(name, base, vein, veins=True):
+def mat_felt_leaf(name, base, vein, veins=True, pale_side=False):
     """Matte wool-blend felt: fibre bump, darker side veins and a pale stitched midrib (UV from leaf_uv)."""
     mat = bpy.data.materials.new(name)
     nt, bsdf, out = _principled(mat)
@@ -1058,11 +1058,14 @@ def mat_felt_leaf(name, base, vein, veins=True):
         mid = M("MULTIPLY", mid, base_cut)
         vmask = M("MAXIMUM", M("MULTIPLY", side, 0.55), mid)
         nt.links.new(vmask, mix.inputs["Factor"])
+        if pale_side:                                   # darker blade with pale, clearly visible veins (tail leaf)
+            vmask = M("MAXIMUM", M("MULTIPLY", side, 0.9), mid)
+            nt.links.new(vmask, mix.inputs["Factor"])
         # pale stitched midrib: lighten instead of darken
         pale = N.new("ShaderNodeMix"); pale.data_type = "RGBA"
         pale.inputs["B"].default_value = srgb_lin((196, 224, 150))
         nt.links.new(mix.outputs["Result"], pale.inputs["A"])
-        nt.links.new(M("MULTIPLY", mid, 0.55), pale.inputs["Factor"])
+        nt.links.new(M("MULTIPLY", mid, 0.55 if not pale_side else 0.9), pale.inputs["Factor"])
         col = pale.outputs["Result"]
     else:
         col = mix.outputs["Result"]
@@ -1129,8 +1132,9 @@ def build_folitomo(objs, mats, preview):
     mats["felt_leaf"] = leaf_mat
     mats["felt_stem"] = mat_felt_leaf("FeltStem", (78, 142, 40), (50, 108, 28), veins=False)
     mats["felt_bud"] = mat_felt_leaf("FeltBud", (246, 214, 196), (236, 170, 170), veins=False)
+    mats["felt_tail"] = mat_felt_leaf("FeltTail", (30, 104, 40), (176, 218, 120), pale_side=True)   # darker blade, pale veins: reads as a leaf against the body
     for n in ("fol_ear_L", "fol_ear_R", "fol_tail"):
-        leaf_uv(objs[n]); assign(objs[n], leaf_mat)
+        leaf_uv(objs[n]); assign(objs[n], leaf_mat if n != "fol_tail" else mats["felt_tail"])
     assign(objs["fol_sprout"], mats["felt_stem"])
     assign(objs["fol_bud"], mats["felt_bud"])
     # the sprout's two leaves share the leaf shader without veins (small); the stem/leaves read as one green felt piece
@@ -1747,7 +1751,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     # save an unposed-ready blend once the studio is up (will re-save after)
     tag = "preview" if preview else "final"
-    shots = (["hero_hug", "arms_open", "back_view", "clasp_closeup"] if FOL else ["hero_hug", "arms_open", "clasp_closeup", "cutaway"]) if args.shot == "all" else [args.shot]
+    shots = (["hero_hug", "arms_open", "back_view", "tail_view", "clasp_closeup"] if FOL else ["hero_hug", "arms_open", "clasp_closeup", "cutaway"]) if args.shot == "all" else [args.shot]
     props = make_handle_and_bag()
     CAM0 = ((0, -10, 72), (240, -460, 158), 80)
 
@@ -1759,6 +1763,7 @@ def main():
     HERO = ((-4, -22, BAG_TOP + 76), (230, -560, 60), 56)        # front 3/4 from the left, paws clasped under the chin
     if FOL:                                                       # leaves + sprout reach z ≈ 183: aim higher, a touch wider
         HERO = ((-4, -22, BAG_TOP + 86), (230, -560, 60), 54)
+    TAILV = ((20, 30, BAG_TOP + 84), (300, 320, 120), 50)       # Folitomo 3/4 rear: big tail leaf and the crown sprout both in frame
     BACKV = ((10, 10, BAG_TOP + 88), (380, 300, 90), 56)         # Folitomo: side/back 3/4 from the critter's left-rear (bud, ears, tail leaf)
     CLASP = ((0, -56, BAG_TOP + 84), (210, -300, 30), 70)        # clasp close-up: paws round the handle, face above
     def set_palette(name):
@@ -1787,20 +1792,21 @@ def main():
                 mx.inputs["B"].default_value = srgb_lin(cols[mx["cream_key"]])
 
     _PAL = "green" if FOL else "orange"
-    SHOT_PALETTE = {"hero_hug": _PAL, "arms_open": _PAL, "clasp_closeup": _PAL, "cutaway": _PAL, "back_view": _PAL}
+    SHOT_PALETTE = {"hero_hug": _PAL, "arms_open": _PAL, "clasp_closeup": _PAL, "cutaway": _PAL, "back_view": _PAL, "tail_view": _PAL}
     for shot in shots:
         set_palette(SHOT_PALETTE[shot])
         show_props(False)
         GLOBAL[0] = None
         set_camera(*CAM0)
-        if shot == "back_view":
+        if shot in ("back_view", "tail_view"):
             GLOBAL[0] = seat_matrix()
-            apply_pose_v2(objs, yaw=24, arm_l=HUG_OPEN_L, arm_r=HUG_OPEN_R, tilt=4)
+            apply_pose_v2(objs, yaw=24 if shot == "back_view" else 0, arm_l=HUG_OPEN_L, arm_r=HUG_OPEN_R, tilt=4)
             show_props(True)
             set_cutters(objs, False)
             set_mode_hero(objs)
-            set_camera(*BACKV)
-            path = OUT / ("03_back_view_bud_preview.png" if preview else "03_back_view_bud.png")
+            set_camera(*(BACKV if shot == "back_view" else TAILV))
+            _bn = "03_back_view_bud" if shot == "back_view" else "05_tail_three_quarter"
+            path = OUT / (f"{_bn}_preview.png" if preview else f"{_bn}.png")
             shift_lights(BAG_TOP)
             render_shot(path)
             shift_lights(-BAG_TOP)

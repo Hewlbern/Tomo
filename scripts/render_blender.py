@@ -127,7 +127,7 @@ except Exception:
 HEAD_PARTS = {
     "head_back", "head_front", "tilt_hub", "dummy_cam", "dummy_horn_tilt",
     "eye_L", "eye_R", "eye_rim_L", "eye_rim_R", "nose", "fur_head", "fur_ear_L", "fur_ear_R", "soft_head",
-    "fol_ear_L", "fol_ear_R", "fol_sprout", "fol_bud",     # Folitomo leaf ears + crown sprout ride with the head
+    "fol_ear_L", "fol_ear_R", "fol_sprout", "fol_bud", "fol_stache_L", "fol_stache_R", "fol_brow_L", "fol_brow_R",     # Folitomo leaf ears + crown sprout ride with the head
 }
 TURRET_PARTS = {"neck_turret", "yaw_coupler", "yaw_retainer_A", "yaw_retainer_B",
                 "dummy_servo_tilt", "dummy_horn_yaw"}
@@ -173,7 +173,7 @@ def parse_args():
     p.add_argument("--preview", action="store_true")
     p.add_argument("--final", action="store_true")
     p.add_argument("--shot", default="all",
-                   choices=["all", "hero_hug", "arms_open", "clasp_closeup", "cutaway", "back_view", "tail_view", "collar_closeup"])
+                   choices=["all", "hero_hug", "arms_open", "clasp_closeup", "cutaway", "back_view", "tail_view", "collar_closeup", "face_closeup"])
     p.add_argument("--variant", default="orange", choices=["orange", "folitomo"])
     p.add_argument("--samples", type=int, default=0)
     p.add_argument("--width", type=int, default=0)
@@ -996,7 +996,8 @@ def make_solid_arm_emitter(src, name, inflate=0.0020):
 # Folitomo skin variant helpers (felt leaves, crown sprout, cream belly patch)
 # -----------------------------------------------------------------------------
 FOL_PARTS = {"fol_ear_L": "fol_ear_L.stl", "fol_ear_R": "fol_ear_R.stl", "fol_sprout": "fol_sprout.stl",
-             "fol_bud": "fol_bud.stl", "fol_tail": "fol_tail.stl"}
+             "fol_bud": "fol_bud.stl", "fol_tail": "fol_tail.stl", "fol_stache_L": "fol_stache_L.stl", "fol_stache_R": "fol_stache_R.stl",
+             "fol_brow_L": "fol_brow_L.stl", "fol_brow_R": "fol_brow_R.stl"}
 PATCH_C, PATCH_HW, PATCH_HH = (0.0, 30.0), 33.0, 30.0          # cream leaf-belly patch: centre (x, z) mm, half-width, half-height
 
 
@@ -1143,6 +1144,11 @@ def build_folitomo(objs, mats, preview):
     mats["felt_tail"] = mat_felt_leaf("FeltTail", (30, 104, 40), (176, 218, 120), pale_side=True)   # darker blade, pale veins: reads as a leaf against the body
     for n in ("fol_ear_L", "fol_ear_R", "fol_tail"):
         leaf_uv(objs[n]); assign(objs[n], leaf_mat if n != "fol_tail" else mats["felt_tail"])
+    # face leaves (head-borne): pale fresh-green moustache, darker-green brows with pale veins so both read against the green pile
+    mats["felt_stache"] = mat_felt_leaf("FeltStache", (150, 206, 104), (96, 160, 66))
+    mats["felt_brow"] = mat_felt_leaf("FeltBrow", (40, 112, 44), (150, 210, 110), pale_side=True)
+    for n in ("fol_stache_L", "fol_stache_R"): leaf_uv(objs[n]); assign(objs[n], mats["felt_stache"])
+    for n in ("fol_brow_L", "fol_brow_R"): leaf_uv(objs[n]); assign(objs[n], mats["felt_brow"])
     assign(objs["fol_sprout"], mats["felt_stem"])
     assign(objs["fol_bud"], mats["felt_bud"])
     # the sprout's two leaves share the leaf shader without veins (small); the stem/leaves read as one green felt piece
@@ -1759,7 +1765,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     # save an unposed-ready blend once the studio is up (will re-save after)
     tag = "preview" if preview else "final"
-    shots = (["hero_hug", "arms_open", "back_view", "tail_view", "clasp_closeup", "collar_closeup"] if FOL else ["hero_hug", "arms_open", "clasp_closeup", "cutaway"]) if args.shot == "all" else [args.shot]
+    shots = (["hero_hug", "arms_open", "back_view", "tail_view", "clasp_closeup", "collar_closeup", "face_closeup"] if FOL else ["hero_hug", "arms_open", "clasp_closeup", "cutaway"]) if args.shot == "all" else [args.shot]
     props = make_handle_and_bag()
     CAM0 = ((0, -10, 72), (240, -460, 158), 80)
 
@@ -1771,6 +1777,7 @@ def main():
     HERO = ((-4, -22, BAG_TOP + 76), (230, -560, 60), 56)        # front 3/4 from the left, paws clasped under the chin
     if FOL:                                                       # leaves + sprout reach z ≈ 183: aim higher, a touch wider
         HERO = ((-4, -22, BAG_TOP + 86), (230, -560, 60), 54)
+    FACEV = ((8, -52, BAG_TOP + 117), (40, -330, 30), 55)      # Folitomo: face close-up (moustache + brows)
     COLLV = ((0, -10, BAG_TOP + 92), (250, -270, 150), 58)      # Folitomo: leaf collar close-up from the left-front
     TAILV = ((20, 30, BAG_TOP + 84), (300, 320, 120), 50)       # Folitomo 3/4 rear: big tail leaf and the crown sprout both in frame
     BACKV = ((10, 10, BAG_TOP + 88), (380, 300, 90), 56)         # Folitomo: side/back 3/4 from the critter's left-rear (bud, ears, tail leaf)
@@ -1801,12 +1808,24 @@ def main():
                 mx.inputs["B"].default_value = srgb_lin(cols[mx["cream_key"]])
 
     _PAL = "green" if FOL else "orange"
-    SHOT_PALETTE = {"hero_hug": _PAL, "arms_open": _PAL, "clasp_closeup": _PAL, "cutaway": _PAL, "back_view": _PAL, "tail_view": _PAL, "collar_closeup": _PAL}
+    SHOT_PALETTE = {"hero_hug": _PAL, "arms_open": _PAL, "clasp_closeup": _PAL, "cutaway": _PAL, "back_view": _PAL, "tail_view": _PAL, "collar_closeup": _PAL, "face_closeup": _PAL}
     for shot in shots:
         set_palette(SHOT_PALETTE[shot])
         show_props(False)
         GLOBAL[0] = None
         set_camera(*CAM0)
+        if shot == "face_closeup":
+            GLOBAL[0] = seat_matrix()
+            apply_pose_v2(objs, yaw=16, arm_l=HUG_OPEN_L, arm_r=HUG_OPEN_R, tilt=2)
+            show_props(True)
+            set_cutters(objs, False)
+            set_mode_hero(objs)
+            set_camera(*FACEV)
+            path = OUT / ("07_face_closeup_preview.png" if preview else "07_face_closeup.png")
+            shift_lights(BAG_TOP)
+            render_shot(path)
+            shift_lights(-BAG_TOP)
+            continue
         if shot == "collar_closeup":
             GLOBAL[0] = seat_matrix()
             apply_pose_v2(objs, yaw=-14, arm_l=HUG_OPEN_L, arm_r=HUG_OPEN_R, tilt=4)

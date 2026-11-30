@@ -19,7 +19,8 @@ HL = np.array([HX, HY, 0.0]); HR = np.array([-HX, HY, 0.0])
 ld = lambda p: trimesh.load(p)
 import glob
 COL_N_LIST = sorted(glob.glob(V + "collar/leaf_*.stl"))
-HEADV = {n: ld(V + n + ".stl") for n in ("fol_ear_L", "fol_ear_R", "fol_sprout", "fol_bud")}
+FACEN = ("fol_stache_L", "fol_stache_R", "fol_brow_L", "fol_brow_R")      # face leaves: head-borne, rest frame
+HEADV = {n: ld(V + n + ".stl") for n in ("fol_ear_L", "fol_ear_R", "fol_sprout", "fol_bud") + FACEN}
 TAIL = ld(V + "fol_tail.stl")
 COLLAR = ld(V + "fol_collar.stl")          # leaf collar: BODY side, static (sewn to the neck skin, not the head)
 SOFTHEAD = ld(V + "soft_head.stl")          # head-ball padding + skin of the variant (the head fur, pile not included)
@@ -68,6 +69,7 @@ for (y, t, aL, aR) in poses:
     HV = {n: m.copy() for n, m in HEADV.items()}
     for m in HV.values(): m.apply_transform(HT(y, t))
     PM = {p: (pose(M[p], p, y, t, aL, aR)) for p in M}
+    PM["leaf_collar"] = COLLAR
     for n, hm in HV.items():
         h = handle_clear(hm, 2)
         if h < worst_handle: worst_handle, worst_handle_pose = h, (y, t, aL, aR, n)
@@ -100,6 +102,11 @@ for (y, t, aL, aR) in ((0, 0, 0, 0), (0, 10, 0, 0), (0, -10, 0, 0), (42, 10, 0, 
         row[p] = round(mindist(COLLAR, pose(M[p], p, y, t, aL, aR), 6000), 2)
     col_clr[f"yaw{y}_tilt{t}_armL{aL}_armR{aR}"] = row
 col_by_design = {p: round(inter(COLLAR, M[p]), 2) for p in ("soft_body", "fur_proxy_torso")}
+# face leaves vs the keep-outs (rest frame): 8 mm eye beads at x +-13, z 120 (r 4) and the camera window (x 0, z 110, r 1.75)
+face_keepout = {}
+for n in FACEN:
+    v = HEADV[n].vertices; de = min(np.hypot(v[:, 0] - sx * 13, v[:, 2] - 120).min() for sx in (-1, 1)) - 4.0; dc = np.hypot(v[:, 0], v[:, 2] - 110).min() - 1.75
+    face_keepout[n] = dict(to_eye_bead_mm=round(float(de), 2), to_camera_window_mm=round(float(dc), 2), size_mm=[round(float(x), 1) for x in HEADV[n].extents])
 # tail leaf (static) vs the arms through the whole arm travel and everything else
 tail_rows = []
 for aL in np.arange(-5, 70.01, 5.0):
@@ -152,6 +159,7 @@ mass = {}
 for n in ("fol_ear_L", "fol_ear_R"): mass[n] = 2 * face(HEADV[n]) * FELT_G_MM2 + 55 * WIRE_G_MM["ear"] + 0.1
 mass["fol_sprout"] = 2 * face(HEADV["fol_sprout"]) * 0.45 * FELT_G_MM2 + 24 * WIRE_G_MM["stem"] + 0.1
 mass["fol_bud"] = HEADV["fol_bud"].area * FELT_G_MM2 + HEADV["fol_bud"].volume * 15e-6 + 0.05
+for n in FACEN: mass[n] = 1 * face(HEADV[n]) * FELT_G_MM2 + 0.04    # one felt layer + thread
 mass["fol_tail"] = 2 * face(TAIL) * FELT_G_MM2 + 80 * WIRE_G_MM["ear"] + 0.15
 col_leaf_g = [1 * (ld(f).area / 2.0) * FELT_G_MM2 + 0.04 for f in COL_N_LIST]   # collar leaves: ONE felt layer (not two) + 0.04 g thread/glue each
 BAND = ld(V + "fol_collar_band.stl"); band_g = 1 * (BAND.volume / 2.2) * FELT_G_MM2 + 0.05   # one layer
@@ -172,9 +180,10 @@ out = dict(variant=VAR, tolerance_mm3=TOL, poses=len(poses), pair_tests=npairs, 
            min_clearance_mm=clr, collar=dict(overlaps=col_rows, clearance_mm=col_clr, to_handle_mm=round(col_handle, 2), vs_soft_body_and_fur_proxy_mm3_by_design=col_by_design, leaves=len(COL_N_LIST), strip=True), mass=mass_out, size=size, tail_clearance_mm=tail_clr,
            worst_handle_clearance_mm=dict(value=round(worst_handle, 2), at=dict(zip(("yaw", "tilt", "armL", "armR", "part"), worst_handle_pose))),
            note="Leaves are 1.2 mm felt on a 0.6 mm wire rib: a brush would only bend them. The handle is the Ø12.5 tube of the renders (scripts/handle_path.py). Leaf bases are tucked into the head-ball / body skin on purpose (not counted).")
+out["face_leaves"] = face_keepout
 col_in = [r for r in col_rows if inT(r)]
 out["collar"]["overlaps_in_soft_travel"] = col_in
 out["collar"]["overlaps_outside_travel_note"] = "first contact with the soft head only beyond the firmware clamp: nod >= 12 deg or pan >= 47 deg (listed in overlaps)"
-out["ok"] = (not all_in) and (not tail_rows) and (not col_in) and worst_handle >= MIN_CLR and col_handle >= 1.0
+out["ok"] = (not all_in) and (not tail_rows) and (not col_in) and worst_handle >= MIN_CLR and col_handle >= 1.0 and all(v["to_eye_bead_mm"] >= 2.0 and v["to_camera_window_mm"] >= 5.0 for v in face_keepout.values())
 json.dump(out, open(f"{OUT}/folitomo_check.json", "w"), indent=1, default=float)
 print(json.dumps({k: out[k] for k in ("poses", "pair_tests", "head_leaf_overlaps_in_soft_travel", "tail_leaf_overlaps", "worst_handle_clearance_mm", "tail_clearance_mm", "leaf_vs_leaf_mm3", "ok", "seconds")}, indent=1, default=float))

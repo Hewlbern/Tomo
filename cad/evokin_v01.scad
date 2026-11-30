@@ -640,11 +640,11 @@ function col_ok(i)=abs(wrapa(col_a0(i)+90))>=COL_GAP;
 COL_IDX=[for(i=[0:COL_N-1]) if(col_ok(i)) i];
 function jit(i,k)=sin(i*47.3+k*131.7);                        // deterministic jitter in -1..1
 // shoulder factor: 1 over the two shoulder caps (az -35 and -145), where leaves must stay above the cap tops (z 90)
-function col_sh(a)=max(0,1-min(abs(wrapa(a+35)),abs(wrapa(a+145)))/28);
+function col_sh(a)=max(0,1-min(abs(wrapa(a+35)),abs(wrapa(a+145)))/38);
 function col_L(i)=let(a=col_a(i),f=col_f(a)) (38-22*f-10*col_sh(a))*(1+0.18*jit(i,1))*((abs(wrapa(a+90))<40)?0.68:1);   // the two leaves beside the front gap are trimmed short (strap)
 function col_W(i)=col_L(i)*(0.62+0.05*jit(i,2));
-function col_drop(i)=let(a=col_a(i),f=col_f(a)) (50-26*f-46*col_sh(a))+6*jit(i,3);   // droop below horizontal (deg)
-function col_z(i)=let(a=col_a(i),f=col_f(a)) 95-0.8*f+1.0*jit(i,4)+2.0*col_sh(a);
+function col_drop(i)=let(a=col_a(i),f=col_f(a)) (50-26*f-52*col_sh(a))+6*jit(i,3);   // droop below horizontal (deg)
+function col_z(i)=let(a=col_a(i),f=col_f(a)) 95-0.8*f+1.0*jit(i,4)+2.8*col_sh(a);
 function col_roll(i)=90+14*jit(i,5);
 module col_leaf(i) let(a=col_a(i)) rotate([0,0,a]) translate([COL_RB,0,col_z(i)]) rotate([0,90+col_drop(i),0]) rotate([0,0,col_roll(i)])
   leaf(col_L(i),col_W(i),1.6,4+0.1*col_L(i),12,1.15);
@@ -653,8 +653,31 @@ module fol_collar_band() intersection(){      // 12 mm felt strip under the leaf
   rotate([0,0,0]) union(){ for(a=[-20:5:200]) rotate([0,0,a]) translate([COL_RB-5,-3,92]) cube([8,6,8]); }
 }
 module fol_collar() { for(i=COL_IDX) col_leaf(i); fol_collar_band(); }
+
+/* ---- FOLITOMO FACE LEAVES (soft goods, ride WITH THE HEAD, in the head's rest frame): a handlebar leaf MOUSTACHE and leafy EYEBROWS,
+   felt appliqued on the head fur (not wire; one felt layer each, tips floppy). Each leaf follows the head ball: placed by azimuth psi
+   and height z on the soft-head surface (measured radius table below), tilted with the surface slope, lifted LIFT mm off the skin
+   (onto the pile) and curled outward. Keep-outs (checked in folitomo_check.py): the 8 mm eyes at x +-13, z 120 and the Ø3.5 camera window at
+   x 0, z 110. sx = +1 is the critter's left (+x). ---- */
+HS_Z=[104,108,110,114,120,126,130,134,138]; HS_R=[54.4,54.4,54.7,55.0,54.4,52.6,50.6,48.0,44.6];
+function hs_i(z)=max(0,min(len(HS_Z)-2,len([for(k=[0:len(HS_Z)-1]) if(HS_Z[k]<=z) k])-1));
+function hs(z)=let(i=hs_i(z),f=max(0,min(1,(z-HS_Z[i])/(HS_Z[i+1]-HS_Z[i])))) HS_R[i]*(1-f)+HS_R[i+1]*f;
+function hs_slope(z)=atan(-(hs(z+1.5)-hs(z-1.5))/3);              // deg, how far the surface leans back going up
+module on_face(psi,z) rotate([0,0,psi]) translate([0,-hs(z),z]) rotate([-hs_slope(z),0,0]) children();
+// a leaf along a path (u = arc length along the surface from the anchor, v = height offset), width profile as leaf(), curled outward
+FACE_LIFT=1.6;
+module face_leaf(sx,x0,z0,pu,pv,W,T,N=14,P=1.0,CURL=1.5)
+  for(i=[0:N-1]) hull() for(k=[i,i+1]) let(s=k/N,u=pu(s),v=pv(s),du=pu(min(1,s+0.03))-pu(max(0,s-0.03)),dv=pv(min(1,s+0.03))-pv(max(0,s-0.03)),
+      phi=atan2(dv,du),R0=hs(z0+v),psi=asin(x0/hs(z0))*1+sx*u/R0*180/PI)
+    on_face(psi,z0+v) translate([0,-FACE_LIFT-CURL*s*s,0]) rotate([0,-phi,0]) cube([0.3,T,max(0.3,W*pow(sin(180*pow(max(0.02,s),0.7)),P))],center=true);
+// moustache (handlebar): from beside the nose, out and slightly down, tips curl up. 25 mm along the arc, 8 mm wide
+ST_X=7.5; ST_Z=112.5; ST_L=25; ST_W=8.5; ST_CURLUP=7;
+module fol_stache(sx) face_leaf(sx,sx*ST_X,ST_Z,function(s) ST_L*s, function(s) -10*s*(1-s)+ST_CURLUP*s*s*s, ST_W,1.6,16,1.0,1.5);
+// eyebrows: 18 mm x 6.5 mm leaf arching over each eye, inner end up (hopeful look), outer end 4 mm lower
+BR_X=5.5; BR_Z=131.5; BR_L=18; BR_W=6.5;
+module fol_brow(sx) face_leaf(sx,sx*BR_X,BR_Z,function(s) BR_L*s, function(s) -4*s+2.6*sin(180*s), BR_W,1.4,12,1.0,1.2);
 // everything the variant adds, posed with the head (ears + sprout + bud) or fixed (tail), for checks and renders
-module fol_head_parts() head_pose() { fol_ear(1); fol_ear(-1); fol_sprout(); fol_bud(); }
+module fol_head_parts() head_pose() { fol_ear(1); fol_ear(-1); fol_sprout(); fol_bud(); fol_stache(1); fol_stache(-1); fol_brow(1); fol_brow(-1); }
 // torso fur envelope (4 mm), with the belly groove
 module fur_proxy_torso() difference(){ intersection(){ difference(){ tegg(-4); tegg(0); } body_region(); } groove_capsule(0); }
 
@@ -705,6 +728,8 @@ else if(part=="fol_collar") fol_collar(); else if(part=="fol_collar_band") fol_c
 else if(part=="fol_collar_n") { echo(COL_LEAVES=len(COL_IDX)); cube(1); }
 else if(part=="fol_collar_leaf") col_leaf(COL_IDX[leaf]);
 else if(part=="fol_ear_L") fol_ear(1); else if(part=="fol_ear_R") fol_ear(-1);
+else if(part=="fol_stache_L") fol_stache(1); else if(part=="fol_stache_R") fol_stache(-1);
+else if(part=="fol_brow_L") fol_brow(1); else if(part=="fol_brow_R") fol_brow(-1);
 else if(part=="fol_sprout") fol_sprout(); else if(part=="fol_bud") fol_bud(); else if(part=="fol_tail") fol_tail();
 else if(part=="coupon") coupon();
 else if(part=="dummy_servo_yaw") dummy_servo_yaw();

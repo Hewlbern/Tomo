@@ -11,7 +11,7 @@ V="${1:-folitomo}"
 OS="${OPENSCAD:-$(command -v openscad || true)}"; [ -n "$OS" ] || { echo "set OPENSCAD=/path/to/openscad" >&2; exit 1; }
 mkdir -p "stl/variants/$V"
 pids=()
-for p in soft_head fol_ear_L fol_ear_R fol_sprout fol_bud fol_tail fol_collar fol_collar_band; do
+for p in soft_head fol_ear_L fol_ear_R fol_sprout fol_bud fol_stache_L fol_stache_R fol_brow_L fol_brow_R fol_tail fol_collar fol_collar_band; do
   "$OS" -D "part=\"$p\"" -D "variant=\"$V\"" -D yaw=0 -D tilt=0 -D armL=0 -D armR=0 -o "stl/variants/$V/$p.stl" cad/evokin_v01.scad >/dev/null 2>&1 & pids+=($!)
 done
 for pid in "${pids[@]}"; do wait "$pid"; done

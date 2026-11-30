@@ -631,18 +631,18 @@ module fol_tail() rotate([0,0,TAIL_AZ]) translate([tail_r(),0,TAIL_Z]) rotate([0
    Size, droop, roll and height vary leaf to leaf (deterministic jitter), biggest and droopiest at the back, small and flat at the
    front where the head brim dips, the arms and shoulder caps (z up to 90) sit, and the bag handle / strap climbs the groove (a gap of
    +-COL_GAP deg at the front centre; the leaves either side are short and flat, and flex aside if the strap pushes them). ---- */
-COL_N=24; COL_GAP=18; COL_RB=52.5;
+COL_N=18; COL_GAP=18; COL_RB=52.5;
 function wrapa(x)=((x+180)%360+360)%360-180;
 function col_a0(i)=360*(i+0.5)/COL_N-90;
-function col_a(i)=let(a=col_a0(i),w=wrapa(a+90)) (abs(w)<30)? a+sign(w)*9 : a;     // the leaves beside the gap lean 9 deg away from the strap                       // azimuth of slot i (front centre = -90 is a gap between slots)
+function col_a(i)=let(a=col_a0(i),w=wrapa(a+90)) (abs(w)<40)? a+sign(w)*8 : a;     // the leaves beside the gap lean 9 deg away from the strap                       // azimuth of slot i (front centre = -90 is a gap between slots)
 function col_f(a)=min(1,max(0,1-abs(wrapa(a+90))/100));      // 1 = front centre, 0 = straight back
 function col_ok(i)=abs(wrapa(col_a0(i)+90))>=COL_GAP;
 COL_IDX=[for(i=[0:COL_N-1]) if(col_ok(i)) i];
 function jit(i,k)=sin(i*47.3+k*131.7);                        // deterministic jitter in -1..1
 // shoulder factor: 1 over the two shoulder caps (az -35 and -145), where leaves must stay above the cap tops (z 90)
 function col_sh(a)=max(0,1-min(abs(wrapa(a+35)),abs(wrapa(a+145)))/28);
-function col_L(i)=let(a=col_a(i),f=col_f(a)) (40-20*f-8*col_sh(a))*(1+0.18*jit(i,1))*((abs(wrapa(a+90))<40)?0.68:1);   // the two leaves beside the front gap are trimmed short (strap)
-function col_W(i)=col_L(i)*(0.60+0.05*jit(i,2));
+function col_L(i)=let(a=col_a(i),f=col_f(a)) (38-22*f-10*col_sh(a))*(1+0.18*jit(i,1))*((abs(wrapa(a+90))<40)?0.68:1);   // the two leaves beside the front gap are trimmed short (strap)
+function col_W(i)=col_L(i)*(0.62+0.05*jit(i,2));
 function col_drop(i)=let(a=col_a(i),f=col_f(a)) (50-26*f-46*col_sh(a))+6*jit(i,3);   // droop below horizontal (deg)
 function col_z(i)=let(a=col_a(i),f=col_f(a)) 95-0.8*f+1.0*jit(i,4)+2.0*col_sh(a);
 function col_roll(i)=90+14*jit(i,5);

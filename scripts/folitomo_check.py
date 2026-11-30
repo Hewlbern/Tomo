@@ -153,8 +153,8 @@ for n in ("fol_ear_L", "fol_ear_R"): mass[n] = 2 * face(HEADV[n]) * FELT_G_MM2 +
 mass["fol_sprout"] = 2 * face(HEADV["fol_sprout"]) * 0.45 * FELT_G_MM2 + 24 * WIRE_G_MM["stem"] + 0.1
 mass["fol_bud"] = HEADV["fol_bud"].area * FELT_G_MM2 + HEADV["fol_bud"].volume * 15e-6 + 0.05
 mass["fol_tail"] = 2 * face(TAIL) * FELT_G_MM2 + 80 * WIRE_G_MM["ear"] + 0.15
-col_leaf_g = [2 * (ld(f).area / 2.0) * FELT_G_MM2 + 0.04 for f in COL_N_LIST]
-BAND = ld(V + "fol_collar_band.stl"); band_g = 2 * (BAND.volume / 2.2) * FELT_G_MM2 + 0.05
+col_leaf_g = [1 * (ld(f).area / 2.0) * FELT_G_MM2 + 0.04 for f in COL_N_LIST]   # collar leaves: ONE felt layer (not two) + 0.04 g thread/glue each
+BAND = ld(V + "fol_collar_band.stl"); band_g = 1 * (BAND.volume / 2.2) * FELT_G_MM2 + 0.05   # one layer
 mass["fol_collar"] = sum(col_leaf_g) + band_g
 added = sum(mass.values())
 removed = 2 * 2 * math.pi * ((12 * 5.5) ** 1.6 + (12 * 11) ** 1.6 + (5.5 * 11) ** 1.6) ** (1 / 1.6) / 3 * FLEECE_G_MM2 / 2 + 2 * (4 / 3 * math.pi * 12 * 5.5 * 11) * 15e-6   # 2 ellipsoid ears: fleece (one layer) + fill

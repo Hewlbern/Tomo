@@ -631,12 +631,12 @@ module fol_tail() rotate([0,0,TAIL_AZ]) translate([tail_r(),0,TAIL_Z]) rotate([0
    Size, droop, roll and height vary leaf to leaf (deterministic jitter), biggest and droopiest at the back, small and flat at the
    front where the head brim dips, the arms and shoulder caps (z up to 90) sit, and the bag handle / strap climbs the groove (a gap of
    +-COL_GAP deg at the front centre; the leaves either side are short and flat, and flex aside if the strap pushes them). ---- */
-COL_N=18; COL_GAP=18; COL_RB=52.5;
+COL_OPEN=60; COL_N=18; COL_GAP=18; COL_RB=52.5;
 function wrapa(x)=((x+180)%360+360)%360-180;
 function col_a0(i)=360*(i+0.5)/COL_N-90;
 function col_a(i)=let(a=col_a0(i),w=wrapa(a+90)) (abs(w)<40)? a+sign(w)*8 : a;     // the leaves beside the gap lean 9 deg away from the strap                       // azimuth of slot i (front centre = -90 is a gap between slots)
 function col_f(a)=min(1,max(0,1-abs(wrapa(a+90))/100));      // 1 = front centre, 0 = straight back
-function col_ok(i)=abs(wrapa(col_a0(i)+90))>=COL_GAP;
+function col_ok(i)=abs(wrapa(col_a0(i)+90))>=COL_GAP && abs(wrapa(col_a0(i)+90))>=COL_OPEN;   // no leaf at the two shoulder-front slots (az +-50 from the front): the moustache swings over them at pan +-42 / nod +10
 COL_IDX=[for(i=[0:COL_N-1]) if(col_ok(i)) i];
 function jit(i,k)=sin(i*47.3+k*131.7);                        // deterministic jitter in -1..1
 // shoulder factor: 1 over the two shoulder caps (az -35 and -145), where leaves must stay above the cap tops (z 90)
@@ -670,14 +670,17 @@ module face_leaf(sx,x0,z0,pu,pv,W,T,N=14,P=1.0,CURL=1.5)
   for(i=[0:N-1]) hull() for(k=[i,i+1]) let(s=k/N,u=pu(s),v=pv(s),du=pu(min(1,s+0.03))-pu(max(0,s-0.03)),dv=pv(min(1,s+0.03))-pv(max(0,s-0.03)),
       phi=atan2(dv,du),R0=hs(z0+v),psi=asin(x0/hs(z0))*1+sx*u/R0*180/PI)
     on_face(psi,z0+v) translate([0,-FACE_LIFT-CURL*s*s,0]) rotate([0,-phi,0]) cube([0.3,T,max(0.3,W*pow(sin(180*pow(max(0.02,s),0.7)),P))],center=true);
-// moustache (handlebar): from beside the nose, out and slightly down, tips curl up. 25 mm along the arc, 8 mm wide
-ST_X=7.5; ST_Z=114.2; ST_L=16; ST_W=6.0; ST_CURLUP=3.5;
-module fol_stache(sx) face_leaf(sx,sx*ST_X,ST_Z,function(s) ST_L*s, function(s) -12*s*(1-s)+ST_CURLUP*s*s*s, ST_W,1.6,16,1.0,1.5);
+// moustache (handlebar), v2: lower-middle of the face. A small felt knot on the midline just under the camera window, and two
+// leaves meeting at it, each sweeping outward (24 mm along the arc, 8 mm wide), dipping a little and curling up 9 mm at the tip.
+// Hangs from the brim edge (soft-head hem z 108): the knot is at z 105.5, centred on the midline, the leaves ride with the head.
+ST_X=1.8; ST_Z=106; ST_L=24; ST_W=6.5; ST_CURLUP=9; ST_KNOT=[2.6,1.9,1.8];
+module fol_stache(sx) face_leaf(sx,sx*ST_X,ST_Z,function(s) ST_L*s, function(s) -12*s*(1-s)*0.25+ST_CURLUP*s*s*s, ST_W,1.6,18,1.0,1.8);
+module fol_stache_knot() on_face(0,ST_Z) translate([0,-FACE_LIFT-0.4,0]) scale(ST_KNOT) sphere(r=1,$fn=24);
 // eyebrows: 18 mm x 6.5 mm leaf arching over each eye, inner end up (hopeful look), outer end 4 mm lower
 BR_X=5.5; BR_Z=131.5; BR_L=18; BR_W=6.5;
 module fol_brow(sx) face_leaf(sx,sx*BR_X,BR_Z,function(s) BR_L*s, function(s) -4*s+2.6*sin(180*s), BR_W,1.4,12,1.0,1.2);
 // everything the variant adds, posed with the head (ears + sprout + bud) or fixed (tail), for checks and renders
-module fol_head_parts() head_pose() { fol_ear(1); fol_ear(-1); fol_sprout(); fol_bud(); fol_stache(1); fol_stache(-1); fol_brow(1); fol_brow(-1); }
+module fol_head_parts() head_pose() { fol_ear(1); fol_ear(-1); fol_sprout(); fol_bud(); fol_stache(1); fol_stache(-1); fol_stache_knot(); fol_brow(1); fol_brow(-1); }
 // torso fur envelope (4 mm), with the belly groove
 module fur_proxy_torso() difference(){ intersection(){ difference(){ tegg(-4); tegg(0); } body_region(); } groove_capsule(0); }
 
@@ -728,6 +731,7 @@ else if(part=="fol_collar") fol_collar(); else if(part=="fol_collar_band") fol_c
 else if(part=="fol_collar_n") { echo(COL_LEAVES=len(COL_IDX)); cube(1); }
 else if(part=="fol_collar_leaf") col_leaf(COL_IDX[leaf]);
 else if(part=="fol_ear_L") fol_ear(1); else if(part=="fol_ear_R") fol_ear(-1);
+else if(part=="fol_stache_knot") fol_stache_knot();
 else if(part=="fol_stache_L") fol_stache(1); else if(part=="fol_stache_R") fol_stache(-1);
 else if(part=="fol_brow_L") fol_brow(1); else if(part=="fol_brow_R") fol_brow(-1);
 else if(part=="fol_sprout") fol_sprout(); else if(part=="fol_bud") fol_bud(); else if(part=="fol_tail") fol_tail();

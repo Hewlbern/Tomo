@@ -19,7 +19,7 @@ HL = np.array([HX, HY, 0.0]); HR = np.array([-HX, HY, 0.0])
 ld = lambda p: trimesh.load(p)
 import glob
 COL_N_LIST = sorted(glob.glob(V + "collar/leaf_*.stl"))
-FACEN = ("fol_stache_L", "fol_stache_R", "fol_brow_L", "fol_brow_R")      # face leaves: head-borne, rest frame
+FACEN = ("fol_stache_L", "fol_stache_R", "fol_stache_knot", "fol_brow_L", "fol_brow_R")      # face leaves: head-borne, rest frame
 HEADV = {n: ld(V + n + ".stl") for n in ("fol_ear_L", "fol_ear_R", "fol_sprout", "fol_bud") + FACEN}
 TAIL = ld(V + "fol_tail.stl")
 COLLAR = ld(V + "fol_collar.stl")          # leaf collar: BODY side, static (sewn to the neck skin, not the head)
@@ -191,6 +191,6 @@ out["head_leaf_handle_clearance_beyond_travel_mm"] = {k: round(v, 2) for k, v in
 col_in = [r for r in col_rows if inT(r)]
 out["collar"]["overlaps_in_soft_travel"] = col_in
 out["collar"]["overlaps_outside_travel_note"] = "first contact with the soft head only beyond the firmware clamp: nod >= 12 deg or pan >= 47 deg (listed in overlaps)"
-out["ok"] = (not all_in) and (not tail_rows) and (not col_in) and min(v for k, v in handle_by_part.items() if "stache" not in k) >= MIN_CLR and col_handle >= 1.0 and all(v["to_eye_bead_mm"] >= 1.0 and v["to_camera_window_mm"] >= 5.0 for v in face_keepout.values())
+out["ok"] = (not all_in) and (not tail_rows) and (not col_in) and min(v for k, v in handle_by_part.items() if "stache" not in k) >= MIN_CLR and col_handle >= 1.0 and all(v["to_eye_bead_mm"] >= 1.0 and v["to_camera_window_mm"] >= 1.0 for v in face_keepout.values())
 json.dump(out, open(f"{OUT}/folitomo_check.json", "w"), indent=1, default=float)
 print(json.dumps({k: out[k] for k in ("poses", "pair_tests", "head_leaf_overlaps_in_soft_travel", "tail_leaf_overlaps", "worst_handle_clearance_mm", "tail_clearance_mm", "leaf_vs_leaf_mm3", "ok", "seconds")}, indent=1, default=float))

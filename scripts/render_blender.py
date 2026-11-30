@@ -127,7 +127,7 @@ except Exception:
 HEAD_PARTS = {
     "head_back", "head_front", "tilt_hub", "dummy_cam", "dummy_horn_tilt",
     "eye_L", "eye_R", "eye_rim_L", "eye_rim_R", "nose", "fur_head", "fur_ear_L", "fur_ear_R", "soft_head",
-    "fol_ear_L", "fol_ear_R", "fol_sprout", "fol_bud", "fol_stache_L", "fol_stache_R", "fol_brow_L", "fol_brow_R",     # Folitomo leaf ears + crown sprout ride with the head
+    "fol_ear_L", "fol_ear_R", "fol_sprout", "fol_bud", "fol_stache_L", "fol_stache_R", "fol_stache_knot", "fol_brow_L", "fol_brow_R",     # Folitomo leaf ears + crown sprout ride with the head
 }
 TURRET_PARTS = {"neck_turret", "yaw_coupler", "yaw_retainer_A", "yaw_retainer_B",
                 "dummy_servo_tilt", "dummy_horn_yaw"}
@@ -996,7 +996,7 @@ def make_solid_arm_emitter(src, name, inflate=0.0020):
 # Folitomo skin variant helpers (felt leaves, crown sprout, cream belly patch)
 # -----------------------------------------------------------------------------
 FOL_PARTS = {"fol_ear_L": "fol_ear_L.stl", "fol_ear_R": "fol_ear_R.stl", "fol_sprout": "fol_sprout.stl",
-             "fol_bud": "fol_bud.stl", "fol_tail": "fol_tail.stl", "fol_stache_L": "fol_stache_L.stl", "fol_stache_R": "fol_stache_R.stl",
+             "fol_bud": "fol_bud.stl", "fol_tail": "fol_tail.stl", "fol_stache_L": "fol_stache_L.stl", "fol_stache_R": "fol_stache_R.stl", "fol_stache_knot": "fol_stache_knot.stl",
              "fol_brow_L": "fol_brow_L.stl", "fol_brow_R": "fol_brow_R.stl"}
 PATCH_C, PATCH_HW, PATCH_HH = (0.0, 30.0), 33.0, 30.0          # cream leaf-belly patch: centre (x, z) mm, half-width, half-height
 
@@ -1145,9 +1145,10 @@ def build_folitomo(objs, mats, preview):
     for n in ("fol_ear_L", "fol_ear_R", "fol_tail"):
         leaf_uv(objs[n]); assign(objs[n], leaf_mat if n != "fol_tail" else mats["felt_tail"])
     # face leaves (head-borne): pale fresh-green moustache, darker-green brows with pale veins so both read against the green pile
-    mats["felt_stache"] = mat_felt_leaf("FeltStache", (150, 206, 104), (96, 160, 66))
-    mats["felt_brow"] = mat_felt_leaf("FeltBrow", (40, 112, 44), (150, 210, 110), pale_side=True)
+    mats["felt_stache"] = mat_felt_leaf("FeltStache", (24, 86, 36), (176, 218, 120), pale_side=True)   # deep green, pale midrib + veins
+    mats["felt_brow"] = mat_felt_leaf("FeltBrow", (52, 128, 52), (150, 210, 110), pale_side=True)
     for n in ("fol_stache_L", "fol_stache_R"): leaf_uv(objs[n]); assign(objs[n], mats["felt_stache"])
+    assign(objs["fol_stache_knot"], mats["felt_stem"])
     for n in ("fol_brow_L", "fol_brow_R"): leaf_uv(objs[n]); assign(objs[n], mats["felt_brow"])
     assign(objs["fol_sprout"], mats["felt_stem"])
     assign(objs["fol_bud"], mats["felt_bud"])
@@ -1777,7 +1778,7 @@ def main():
     HERO = ((-4, -22, BAG_TOP + 76), (230, -560, 60), 56)        # front 3/4 from the left, paws clasped under the chin
     if FOL:                                                       # leaves + sprout reach z ≈ 183: aim higher, a touch wider
         HERO = ((-4, -22, BAG_TOP + 86), (230, -560, 60), 54)
-    FACEV = ((8, -52, BAG_TOP + 117), (40, -330, 30), 55)      # Folitomo: face close-up (moustache + brows)
+    FACEV = ((6, -52, BAG_TOP + 113), (40, -330, 22), 52)      # Folitomo: face close-up (moustache + brows)
     COLLV = ((0, -10, BAG_TOP + 92), (250, -270, 150), 58)      # Folitomo: leaf collar close-up from the left-front
     TAILV = ((20, 30, BAG_TOP + 84), (300, 320, 120), 50)       # Folitomo 3/4 rear: big tail leaf and the crown sprout both in frame
     BACKV = ((10, 10, BAG_TOP + 88), (380, 300, 90), 56)         # Folitomo: side/back 3/4 from the critter's left-rear (bud, ears, tail leaf)

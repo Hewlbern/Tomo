@@ -673,8 +673,8 @@ module face_leaf(sx,x0,z0,pu,pv,W,T,N=14,P=1.0,CURL=1.5)
 // moustache (handlebar), v2: lower-middle of the face. A small felt knot on the midline just under the camera window, and two
 // leaves meeting at it, each sweeping outward (24 mm along the arc, 8 mm wide), dipping a little and curling up 9 mm at the tip.
 // Hangs from the brim edge (soft-head hem z 108): the knot is at z 105.5, centred on the midline, the leaves ride with the head.
-ST_X=1.8; ST_Z=106; ST_L=24; ST_W=6.5; ST_CURLUP=9; ST_KNOT=[2.6,1.9,1.8];
-module fol_stache(sx) face_leaf(sx,sx*ST_X,ST_Z,function(s) ST_L*s, function(s) -12*s*(1-s)*0.25+ST_CURLUP*s*s*s, ST_W,1.6,18,1.0,1.8);
+ST_X=1.8; ST_Z=106; ST_L=24; ST_W=6.0; ST_CURLUP=9; ST_KNOT=[2.6,1.9,1.8];
+module fol_stache(sx) face_leaf(sx,sx*ST_X,ST_Z,function(s) ST_L*s, function(s) ST_CURLUP*s*s, ST_W,1.6,18,1.0,1.8);
 module fol_stache_knot() on_face(0,ST_Z) translate([0,-FACE_LIFT-0.4,0]) scale(ST_KNOT) sphere(r=1,$fn=24);
 // eyebrows: 18 mm x 6.5 mm leaf arching over each eye, inner end up (hopeful look), outer end 4 mm lower
 BR_X=5.5; BR_Z=131.5; BR_L=18; BR_W=6.5;

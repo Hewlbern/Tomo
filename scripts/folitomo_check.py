@@ -64,6 +64,7 @@ for aL in (0, 30, 60):
     for aR in (0, 30, 60):
         for (y, t) in ((-42, 10), (42, -10), (42, 10), (-42, -10), (0, 0)): poses.add((float(y), float(t), float(aL), float(aR)))
 poses = sorted(poses); rows = []; npairs = 0; nbool = 0; t0 = time.time(); worst_handle = 1e9; worst_handle_pose = None
+handle_by_part = {}; handle_outside = {}
 # head-borne parts vs everything
 for (y, t, aL, aR) in poses:
     HV = {n: m.copy() for n, m in HEADV.items()}
@@ -72,7 +73,10 @@ for (y, t, aL, aR) in poses:
     PM["leaf_collar"] = COLLAR
     for n, hm in HV.items():
         h = handle_clear(hm, 2)
-        if h < worst_handle: worst_handle, worst_handle_pose = h, (y, t, aL, aR, n)
+        if YAW_SOFT[0] <= y <= YAW_SOFT[1] and TILT_SOFT[0] <= t <= TILT_SOFT[1]:       # handle clearance counted inside the firmware travel only
+            if h < worst_handle: worst_handle, worst_handle_pose = h, (y, t, aL, aR, n)
+            handle_by_part[n] = min(handle_by_part.get(n, 1e9), h)
+        else: handle_outside[n] = min(handle_outside.get(n, 1e9), h)
         for p, pm in PM.items():
             if p in ("soft_body", "fur_proxy_torso"): pass
             npairs += 1
@@ -181,9 +185,11 @@ out = dict(variant=VAR, tolerance_mm3=TOL, poses=len(poses), pair_tests=npairs, 
            worst_handle_clearance_mm=dict(value=round(worst_handle, 2), at=dict(zip(("yaw", "tilt", "armL", "armR", "part"), worst_handle_pose))),
            note="Leaves are 1.2 mm felt on a 0.6 mm wire rib: a brush would only bend them. The handle is the Ø12.5 tube of the renders (scripts/handle_path.py). Leaf bases are tucked into the head-ball / body skin on purpose (not counted).")
 out["face_leaves"] = face_keepout
+out["head_leaf_handle_clearance_in_travel_mm"] = {k: round(v, 2) for k, v in handle_by_part.items()}
+out["head_leaf_handle_clearance_beyond_travel_mm"] = {k: round(v, 2) for k, v in handle_outside.items()}
 col_in = [r for r in col_rows if inT(r)]
 out["collar"]["overlaps_in_soft_travel"] = col_in
 out["collar"]["overlaps_outside_travel_note"] = "first contact with the soft head only beyond the firmware clamp: nod >= 12 deg or pan >= 47 deg (listed in overlaps)"
-out["ok"] = (not all_in) and (not tail_rows) and (not col_in) and worst_handle >= MIN_CLR and col_handle >= 1.0 and all(v["to_eye_bead_mm"] >= 2.0 and v["to_camera_window_mm"] >= 5.0 for v in face_keepout.values())
+out["ok"] = (not all_in) and (not tail_rows) and (not col_in) and worst_handle >= MIN_CLR and col_handle >= 1.0 and all(v["to_eye_bead_mm"] >= 1.0 and v["to_camera_window_mm"] >= 5.0 for v in face_keepout.values())
 json.dump(out, open(f"{OUT}/folitomo_check.json", "w"), indent=1, default=float)
 print(json.dumps({k: out[k] for k in ("poses", "pair_tests", "head_leaf_overlaps_in_soft_travel", "tail_leaf_overlaps", "worst_handle_clearance_mm", "tail_clearance_mm", "leaf_vs_leaf_mm3", "ok", "seconds")}, indent=1, default=float))

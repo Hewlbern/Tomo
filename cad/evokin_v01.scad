@@ -671,8 +671,8 @@ module face_leaf(sx,x0,z0,pu,pv,W,T,N=14,P=1.0,CURL=1.5)
       phi=atan2(dv,du),R0=hs(z0+v),psi=asin(x0/hs(z0))*1+sx*u/R0*180/PI)
     on_face(psi,z0+v) translate([0,-FACE_LIFT-CURL*s*s,0]) rotate([0,-phi,0]) cube([0.3,T,max(0.3,W*pow(sin(180*pow(max(0.02,s),0.7)),P))],center=true);
 // moustache (handlebar): from beside the nose, out and slightly down, tips curl up. 25 mm along the arc, 8 mm wide
-ST_X=6.5; ST_Z=112.5; ST_L=24; ST_W=7.5; ST_CURLUP=4;
-module fol_stache(sx) face_leaf(sx,sx*ST_X,ST_Z,function(s) ST_L*s, function(s) -14*s*(1-s)+ST_CURLUP*s*s*s, ST_W,1.6,16,1.0,1.5);
+ST_X=7.5; ST_Z=114.2; ST_L=16; ST_W=6.0; ST_CURLUP=3.5;
+module fol_stache(sx) face_leaf(sx,sx*ST_X,ST_Z,function(s) ST_L*s, function(s) -12*s*(1-s)+ST_CURLUP*s*s*s, ST_W,1.6,16,1.0,1.5);
 // eyebrows: 18 mm x 6.5 mm leaf arching over each eye, inner end up (hopeful look), outer end 4 mm lower
 BR_X=5.5; BR_Z=131.5; BR_L=18; BR_W=6.5;
 module fol_brow(sx) face_leaf(sx,sx*BR_X,BR_Z,function(s) BR_L*s, function(s) -4*s+2.6*sin(180*s), BR_W,1.4,12,1.0,1.2);

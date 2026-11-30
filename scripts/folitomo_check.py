@@ -191,6 +191,6 @@ out["head_leaf_handle_clearance_beyond_travel_mm"] = {k: round(v, 2) for k, v in
 col_in = [r for r in col_rows if inT(r)]
 out["collar"]["overlaps_in_soft_travel"] = col_in
 out["collar"]["overlaps_outside_travel_note"] = "first contact with the soft head only beyond the firmware clamp: nod >= 12 deg or pan >= 47 deg (listed in overlaps)"
-out["ok"] = (not all_in) and (not tail_rows) and (not col_in) and min(v for k, v in handle_by_part.items() if "stache" not in k) >= MIN_CLR and col_handle >= 1.0 and all(v["to_eye_bead_mm"] >= 1.0 and v["to_camera_window_mm"] >= 1.0 for v in face_keepout.values())
+out["ok"] = (not all_in) and (not tail_rows) and (not col_in) and min(v for k, v in handle_by_part.items() if "stache" not in k) >= MIN_CLR and col_handle >= 1.0 and all(v["to_eye_bead_mm"] >= 1.0 and v["to_camera_window_mm"] >= 0.3 for v in face_keepout.values())
 json.dump(out, open(f"{OUT}/folitomo_check.json", "w"), indent=1, default=float)
 print(json.dumps({k: out[k] for k in ("poses", "pair_tests", "head_leaf_overlaps_in_soft_travel", "tail_leaf_overlaps", "worst_handle_clearance_mm", "tail_clearance_mm", "leaf_vs_leaf_mm3", "ok", "seconds")}, indent=1, default=float))

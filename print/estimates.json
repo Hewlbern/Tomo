@@ -1,0 +1,38 @@
+{
+ "P0_coupon_PETG-HF": {
+  "seconds": 3274,
+  "hours": 0.91,
+  "grams": 25.3,
+  "warnings": ""
+ },
+ "P1_neck_mech_PETG-HF": {
+  "seconds": 7008,
+  "hours": 1.95,
+  "grams": 41.0,
+  "warnings": ""
+ },
+ "P2_tray_arms_PETG-HF": {
+  "seconds": 4516,
+  "hours": 1.25,
+  "grams": 26.8,
+  "warnings": ""
+ },
+ "P3_paw_pads_TPU-ext": {
+  "seconds": 1271,
+  "hours": 0.35,
+  "grams": 2.1,
+  "warnings": ""
+ },
+ "P4_torso_shells_PLA-Matte": {
+  "seconds": 14632,
+  "hours": 4.06,
+  "grams": 82.0,
+  "warnings": ""
+ },
+ "P5_head_shells_PLA-Matte": {
+  "seconds": 7066,
+  "hours": 1.96,
+  "grams": 38.5,
+  "warnings": ""
+ }
+}

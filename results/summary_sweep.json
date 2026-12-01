@@ -98,8 +98,8 @@
  "sweep": {
   "poses": 537,
   "pair_tests": 155730,
-  "aabb_passed_to_boolean": 30039,
-  "seconds": 1095.0,
+  "aabb_passed_to_boolean": 29984,
+  "seconds": 325.4,
   "head_yaw_range": [
    -50,
    50,
@@ -171,7 +171,7 @@
    "armR": 0.0,
    "a": "torso_front",
    "b": "sleeve_proxy_L",
-   "vol_mm3": 505.063,
+   "vol_mm3": 505.064,
    "compliant": "sleeve fur on shell"
   },
   {
@@ -231,7 +231,7 @@
    "armR": 0.0,
    "a": "torso_front",
    "b": "sleeve_proxy_L",
-   "vol_mm3": 505.063,
+   "vol_mm3": 505.064,
    "compliant": "sleeve fur on shell"
   },
   {
@@ -291,7 +291,7 @@
    "armR": 0.0,
    "a": "torso_front",
    "b": "sleeve_proxy_L",
-   "vol_mm3": 505.063,
+   "vol_mm3": 505.064,
    "compliant": "sleeve fur on shell"
   },
   {
@@ -351,7 +351,7 @@
    "armR": 0.0,
    "a": "torso_front",
    "b": "sleeve_proxy_L",
-   "vol_mm3": 505.063,
+   "vol_mm3": 505.064,
    "compliant": "sleeve fur on shell"
   },
   {
@@ -411,7 +411,7 @@
    "armR": 0.0,
    "a": "torso_front",
    "b": "sleeve_proxy_L",
-   "vol_mm3": 505.063,
+   "vol_mm3": 505.064,
    "compliant": "sleeve fur on shell"
   },
   {
@@ -471,7 +471,7 @@
    "armR": 0.0,
    "a": "torso_front",
    "b": "sleeve_proxy_L",
-   "vol_mm3": 505.063,
+   "vol_mm3": 505.064,
    "compliant": "sleeve fur on shell"
   },
   {
@@ -531,7 +531,7 @@
    "armR": 0.0,
    "a": "torso_front",
    "b": "sleeve_proxy_L",
-   "vol_mm3": 505.063,
+   "vol_mm3": 505.064,
    "compliant": "sleeve fur on shell"
   },
   {
@@ -591,7 +591,7 @@
    "armR": 0.0,
    "a": "torso_front",
    "b": "sleeve_proxy_L",
-   "vol_mm3": 505.063,
+   "vol_mm3": 505.064,
    "compliant": "sleeve fur on shell"
   },
   {
@@ -651,7 +651,7 @@
    "armR": 0.0,
    "a": "torso_front",
    "b": "sleeve_proxy_L",
-   "vol_mm3": 505.063,
+   "vol_mm3": 505.064,
    "compliant": "sleeve fur on shell"
   },
   {
@@ -753,39 +753,39 @@
    "pad_L_to_torso_front": 0.37,
    "arm_R_to_torso_front": -0.0,
    "pad_R_to_torso_front": 0.37,
-   "arm_L_to_arm_R_both_at_angle": 7.35
+   "arm_L_to_arm_R_both_at_angle": 7.34
   },
   "a10": {
    "arm_L_to_torso_front": 0.4,
    "pad_L_to_torso_front": 6.62,
    "arm_R_to_torso_front": 0.4,
-   "pad_R_to_torso_front": 6.62,
-   "arm_L_to_arm_R_both_at_angle": 15.19
+   "pad_R_to_torso_front": 6.63,
+   "arm_L_to_arm_R_both_at_angle": 15.18
   },
   "a20": {
    "arm_L_to_torso_front": 0.4,
    "pad_L_to_torso_front": 12.47,
    "arm_R_to_torso_front": 0.4,
    "pad_R_to_torso_front": 12.47,
-   "arm_L_to_arm_R_both_at_angle": 25.88
+   "arm_L_to_arm_R_both_at_angle": 25.15
   },
   "a30": {
    "arm_L_to_torso_front": 0.4,
    "pad_L_to_torso_front": 17.7,
    "arm_R_to_torso_front": 0.4,
-   "pad_R_to_torso_front": 17.71,
-   "arm_L_to_arm_R_both_at_angle": 37.16
+   "pad_R_to_torso_front": 17.7,
+   "arm_L_to_arm_R_both_at_angle": 37.01
   },
   "a45": {
    "arm_L_to_torso_front": 0.4,
-   "pad_L_to_torso_front": 24.36,
+   "pad_L_to_torso_front": 24.33,
    "arm_R_to_torso_front": 0.4,
    "pad_R_to_torso_front": 24.35,
-   "arm_L_to_arm_R_both_at_angle": 56.83
+   "arm_L_to_arm_R_both_at_angle": 57.43
   },
   "a60": {
    "arm_L_to_torso_front": -0.0,
-   "pad_L_to_torso_front": 26.07,
+   "pad_L_to_torso_front": 25.96,
    "arm_R_to_torso_front": -0.0,
    "pad_R_to_torso_front": 26.02,
    "arm_L_to_arm_R_both_at_angle": 73.22
@@ -794,8 +794,8 @@
  "arm_min_clearance_mm": {
   "arm_to_shell": -0.0,
   "pad_to_shell": 0.37,
-  "arm_to_arm": 7.35,
-  "arm_L_closed_vs_arm_R_open": 44.02,
+  "arm_to_arm": 7.34,
+  "arm_L_closed_vs_arm_R_open": 43.86,
   "arm_L_open_vs_arm_R_closed": 43.72,
   "arm_lowest_z_mm": 63.07,
   "note": "arm_to_shell 0 = the stop lug resting on its relief face (by design); knuckle to ear is 0.4 mm",
@@ -804,7 +804,7 @@
  "head_tilt_clearance_mm": {
   "t-12": {
    "head_to_turret": 0.6,
-   "head_to_collar": 6.24,
+   "head_to_collar": 6.25,
    "camera_to_tilt_servo": 34.92,
    "head_to_tilt_servo": 1.5
   },
@@ -822,13 +822,13 @@
   },
   "t6": {
    "head_to_turret": 0.6,
-   "head_to_collar": 5.63,
+   "head_to_collar": 5.64,
    "camera_to_tilt_servo": 33.95,
    "head_to_tilt_servo": 1.5
   },
   "t12": {
    "head_to_turret": 0.6,
-   "head_to_collar": 1.7,
+   "head_to_collar": 2.06,
    "camera_to_tilt_servo": 33.15,
    "head_to_tilt_servo": 1.5
   }
@@ -865,7 +865,7 @@
     "R": {
      "open_deg": 3.37,
      "rigid_arm_only_open_deg": 1.04,
-     "rigid_arm_clear_of_object_mm": 1.45,
+     "rigid_arm_clear_of_object_mm": 1.46,
      "spring_torque_Nmm": 112.2,
      "contact_point": [
       -4.1,
@@ -902,7 +902,7 @@
     "R": {
      "open_deg": 6.24,
      "rigid_arm_only_open_deg": 3.99,
-     "rigid_arm_clear_of_object_mm": 1.45,
+     "rigid_arm_clear_of_object_mm": 1.46,
      "spring_torque_Nmm": 121.9,
      "contact_point": [
       -5.1,
@@ -939,7 +939,7 @@
     "R": {
      "open_deg": 9.05,
      "rigid_arm_only_open_deg": 6.85,
-     "rigid_arm_clear_of_object_mm": 1.45,
+     "rigid_arm_clear_of_object_mm": 1.46,
      "spring_torque_Nmm": 131.3,
      "contact_point": [
       -6.2,
@@ -961,7 +961,7 @@
     "L": {
      "open_deg": 5.35,
      "rigid_arm_only_open_deg": 2.93,
-     "rigid_arm_clear_of_object_mm": 1.37,
+     "rigid_arm_clear_of_object_mm": 1.39,
      "spring_torque_Nmm": 118.9,
      "contact_point": [
       12.4,
@@ -984,8 +984,8 @@
       66.0
      ],
      "lever_mm": 32.2,
-     "pad_normal_force_N": 3.7,
-     "into_groove_N": 3.7,
+     "pad_normal_force_N": 3.69,
+     "into_groove_N": 3.69,
      "soft_sleeve_squash_mm": 0.0
     },
     "total_pad_force_N": 7.39,
@@ -997,7 +997,7 @@
   "assumption": "Spring rate from the catalogue (2.679 lbf\u00b7in at 90\u00b0), linear; no hinge friction; the two symmetric arms close from either side and their paws press on the front quarters of the handle; pad normal force = spring torque / |(r x n)_z| at the deepest pad contact. TPU pads assumed rigid for the angle (real pads add ~1 mm of squash). Not measured.",
   "open": {
    "open_stop_deg": 60,
-   "pad_L_to_belly_mm": 26.07,
+   "pad_L_to_belly_mm": 25.96,
    "pad_R_to_belly_mm": 26.02,
    "pad_to_belly_at_closed_mm": 0.37,
    "rod15_insertion_path_clear": true,
@@ -1028,7 +1028,7 @@
  },
  "soft_sleeve_squash_mm": {
   "yaw0_tilt0_armL0_armR0": {
-   "torso_front_into_sleeve_L": 9.6,
+   "torso_front_into_sleeve_L": 9.55,
    "torso_front_into_sleeve_R": 9.74
   },
   "yaw0_tilt0_armL60_armR60": {
@@ -1036,15 +1036,15 @@
    "torso_front_into_sleeve_R": 9.74
   },
   "yaw42_tilt10_armL0_armR0": {
-   "torso_front_into_sleeve_L": 9.6,
+   "torso_front_into_sleeve_L": 9.55,
    "torso_front_into_sleeve_R": 9.74
   },
   "yaw-42_tilt10_armL0_armR0": {
-   "torso_front_into_sleeve_L": 9.6,
+   "torso_front_into_sleeve_L": 9.55,
    "torso_front_into_sleeve_R": 9.74
   },
   "yaw42_tilt-10_armL0_armR0": {
-   "torso_front_into_sleeve_L": 9.6,
+   "torso_front_into_sleeve_L": 9.55,
    "torso_front_into_sleeve_R": 9.74
   },
   "yaw-42_tilt-10_armL60_armR60": {
@@ -1056,15 +1056,15 @@
    "torso_front_into_sleeve_R": 9.74
   },
   "yaw0_tilt0_armL0_armR60": {
-   "torso_front_into_sleeve_L": 9.6,
+   "torso_front_into_sleeve_L": 9.55,
    "torso_front_into_sleeve_R": 9.74
   }
  },
  "soft_body_squash_mm": {
   "arm_L_a0": 5.61,
-  "paw_pad_L_a0": 5.92,
-  "arm_R_a0": 5.62,
-  "paw_pad_R_a0": 5.94,
+  "paw_pad_L_a0": 5.85,
+  "arm_R_a0": 5.73,
+  "paw_pad_R_a0": 5.85,
   "arm_L_a30": 4.71,
   "paw_pad_L_a30": 0.0,
   "arm_R_a30": 4.7,

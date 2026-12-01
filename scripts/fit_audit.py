@@ -251,7 +251,7 @@ j_lip=z_of_face(M["yaw_collar"], 19, 23, 91, 93)
 play=None
 if ret_top and j_lip:
     play=round(j_lip["zmin"]-ret_top["zmax"],3)
-ret_h=hole_radius(retA, [23.8,0,90.125], [1,0,0], r_max=3, z_span=1.2)
+ret_h=hole_radius(retA, [20.8,0,90.125], [1,0,0], r_max=3, z_span=1.2)
 hd_h=hole_radius(M["neck_turret"], [23.8,0,90.125], [1,0,0], r_max=3, z_span=1.2)
 ret_ok=ret_h and 2.15<=ret_h["dia"]<=2.45
 hd_ok=hd_h and 1.55<=hd_h["dia"]<=1.90
@@ -376,7 +376,7 @@ add("Amp pocket (Adafruit 3006 MAX98357A 19.4×17.8×3.0)",
 add("Mic pocket (Adafruit 3421, 16.7×12.7×1.8, bottom-ported)",
     "torso_front, dummy_mic",
     f"Dummy extents {np.round(mic.extents,3).tolist()}, centroid {np.round(mic.centroid,2).tolist()}. "
-    f"Port hole is Ø2.4 at (18, front, 80), aligned with the breakout. Pocket 0.3 mm per side. "
+    f"Port hole is Ø2.4 at (18, front, 78), aligned with the breakout. Pocket 0.3 mm per side. "
     f"Mic↔shell overlap {vol_int(M['torso_front'],mic)} mm³.",
     "pass" if (vol_int(M['torso_front'],mic) or 0)<=0.05 else "fail")
 

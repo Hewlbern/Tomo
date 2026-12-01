@@ -1,0 +1,394 @@
+{
+ "note": "CAD only, assembled pose (yaw 0, tilt 0, arms closed). Penetration depth = smallest extent of the intersection solid.",
+ "parts": {
+  "torso_front": {
+   "watertight": true,
+   "winding": true,
+   "solids": 1,
+   "internal_voids": 0,
+   "extents_mm": [
+    107.5,
+    45.5,
+    97.9
+   ],
+   "fits_256_bed": true,
+   "volume_cm3": 39.03,
+   "loose_islands": [],
+   "pass": true
+  },
+  "torso_back": {
+   "watertight": true,
+   "winding": true,
+   "solids": 1,
+   "internal_voids": 0,
+   "extents_mm": [
+    92.0,
+    47.2,
+    97.9
+   ],
+   "fits_256_bed": true,
+   "volume_cm3": 33.94,
+   "loose_islands": [],
+   "pass": true
+  },
+  "tray": {
+   "watertight": true,
+   "winding": true,
+   "solids": 1,
+   "internal_voids": 0,
+   "extents_mm": [
+    68.0,
+    21.0,
+    40.0
+   ],
+   "fits_256_bed": true,
+   "volume_cm3": 12.72,
+   "loose_islands": [],
+   "pass": true
+  },
+  "yaw_collar": {
+   "watertight": true,
+   "winding": true,
+   "solids": 1,
+   "internal_voids": 0,
+   "extents_mm": [
+    64.0,
+    64.0,
+    17.6
+   ],
+   "fits_256_bed": true,
+   "volume_cm3": 16.44,
+   "loose_islands": [],
+   "pass": true
+  },
+  "yaw_retainer_A": {
+   "watertight": true,
+   "winding": true,
+   "solids": 1,
+   "internal_voids": 0,
+   "extents_mm": [
+    21.8,
+    44.4,
+    3.1
+   ],
+   "fits_256_bed": true,
+   "volume_cm3": 0.52,
+   "loose_islands": [],
+   "pass": true
+  },
+  "yaw_retainer_B": {
+   "watertight": true,
+   "winding": true,
+   "solids": 1,
+   "internal_voids": 0,
+   "extents_mm": [
+    21.8,
+    44.4,
+    3.1
+   ],
+   "fits_256_bed": true,
+   "volume_cm3": 0.52,
+   "loose_islands": [],
+   "pass": true
+  },
+  "yaw_coupler": {
+   "watertight": true,
+   "winding": true,
+   "solids": 1,
+   "internal_voids": 0,
+   "extents_mm": [
+    20.0,
+    20.0,
+    6.8
+   ],
+   "fits_256_bed": true,
+   "volume_cm3": 0.52,
+   "loose_islands": [],
+   "pass": true
+  },
+  "yaw_thrust_washer": {
+   "watertight": true,
+   "winding": true,
+   "solids": 1,
+   "internal_voids": 0,
+   "extents_mm": [
+    43.0,
+    43.0,
+    0.8
+   ],
+   "fits_256_bed": true,
+   "volume_cm3": 0.39,
+   "loose_islands": [],
+   "pass": true
+  },
+  "neck_turret": {
+   "watertight": true,
+   "winding": true,
+   "solids": 1,
+   "internal_voids": 0,
+   "extents_mm": [
+    52.3,
+    53.3,
+    50.9
+   ],
+   "fits_256_bed": true,
+   "volume_cm3": 8.96,
+   "loose_islands": [],
+   "pass": true
+  },
+  "tilt_hub": {
+   "watertight": true,
+   "winding": true,
+   "solids": 1,
+   "internal_voids": 0,
+   "extents_mm": [
+    8.5,
+    18.0,
+    18.0
+   ],
+   "fits_256_bed": true,
+   "volume_cm3": 1.13,
+   "loose_islands": [],
+   "pass": true
+  },
+  "head_back": {
+   "watertight": true,
+   "winding": true,
+   "solids": 1,
+   "internal_voids": 0,
+   "extents_mm": [
+    89.0,
+    45.7,
+    48.6
+   ],
+   "fits_256_bed": true,
+   "volume_cm3": 16.35,
+   "loose_islands": [],
+   "pass": true
+  },
+  "head_front": {
+   "watertight": true,
+   "winding": true,
+   "solids": 1,
+   "internal_voids": 0,
+   "extents_mm": [
+    89.0,
+    44.5,
+    48.6
+   ],
+   "fits_256_bed": true,
+   "volume_cm3": 15.53,
+   "loose_islands": [],
+   "pass": true
+  },
+  "arm_L": {
+   "watertight": true,
+   "winding": true,
+   "solids": 1,
+   "internal_voids": 0,
+   "extents_mm": [
+    48.9,
+    30.1,
+    22.9
+   ],
+   "fits_256_bed": true,
+   "volume_cm3": 5.24,
+   "loose_islands": [],
+   "pass": true
+  },
+  "arm_R": {
+   "watertight": true,
+   "winding": true,
+   "solids": 1,
+   "internal_voids": 0,
+   "extents_mm": [
+    48.9,
+    30.1,
+    22.9
+   ],
+   "fits_256_bed": true,
+   "volume_cm3": 5.24,
+   "loose_islands": [],
+   "pass": true
+  },
+  "paw_pad_L": {
+   "watertight": true,
+   "winding": true,
+   "solids": 1,
+   "internal_voids": 0,
+   "extents_mm": [
+    17.2,
+    9.8,
+    18.2
+   ],
+   "fits_256_bed": true,
+   "volume_cm3": 0.82,
+   "loose_islands": [],
+   "pass": true
+  },
+  "paw_pad_R": {
+   "watertight": true,
+   "winding": true,
+   "solids": 1,
+   "internal_voids": 0,
+   "extents_mm": [
+    17.2,
+    9.8,
+    18.2
+   ],
+   "fits_256_bed": true,
+   "volume_cm3": 0.82,
+   "loose_islands": [],
+   "pass": true
+  },
+  "coupon": {
+   "watertight": true,
+   "winding": true,
+   "solids": 1,
+   "internal_voids": 1,
+   "extents_mm": [
+    97.3,
+    63.8,
+    15.0
+   ],
+   "fits_256_bed": true,
+   "volume_cm3": 29.56,
+   "loose_islands": [],
+   "pass": true
+  }
+ },
+ "static_overlaps": [
+  {
+   "a": "tilt_hub",
+   "b": "dummy_servo_tilt",
+   "vol_mm3": 0.112,
+   "depth_mm": 0.01,
+   "flag": false
+  },
+  {
+   "a": "dummy_servo_yaw",
+   "b": "dummy_horn_yaw",
+   "vol_mm3": 34.626,
+   "depth_mm": 2.0,
+   "flag": true
+  },
+  {
+   "a": "dummy_servo_tilt",
+   "b": "dummy_horn_tilt",
+   "vol_mm3": 34.625,
+   "depth_mm": 0.0,
+   "flag": false
+  }
+ ],
+ "mating": {
+  "torso_seam_screws": {
+   "rows": [
+    {
+     "x": -24,
+     "z": 12,
+     "hole_clear_front": true,
+     "hole_clear_back": true,
+     "boss_front": true,
+     "boss_back": true
+    },
+    {
+     "x": 24,
+     "z": 12,
+     "hole_clear_front": true,
+     "hole_clear_back": true,
+     "boss_front": true,
+     "boss_back": true
+    },
+    {
+     "x": -30,
+     "z": 79,
+     "hole_clear_front": true,
+     "hole_clear_back": true,
+     "boss_front": true,
+     "boss_back": true
+    },
+    {
+     "x": 30,
+     "z": 79,
+     "hole_clear_front": true,
+     "hole_clear_back": true,
+     "boss_front": true,
+     "boss_back": true
+    }
+   ],
+   "pass": true
+  },
+  "torso_seam_lip": {
+   "overlap_mm3": 0.0,
+   "min_gap_mm": 0.0,
+   "pass": true
+  },
+  "head_seam_screws": {
+   "rows": [
+    {
+     "x": -32,
+     "z": 106,
+     "hole_clear_front": true,
+     "hole_clear_back": true,
+     "boss_front": true,
+     "boss_back": true
+    },
+    {
+     "x": 32,
+     "z": 106,
+     "hole_clear_front": true,
+     "hole_clear_back": true,
+     "boss_front": true,
+     "boss_back": true
+    },
+    {
+     "x": -27,
+     "z": 136,
+     "hole_clear_front": true,
+     "hole_clear_back": true,
+     "boss_front": true,
+     "boss_back": true
+    },
+    {
+     "x": 27,
+     "z": 136,
+     "hole_clear_front": true,
+     "hole_clear_back": true,
+     "boss_front": true,
+     "boss_back": true
+    }
+   ],
+   "pass": true
+  },
+  "head_seam_lip": {
+   "overlap_mm3": 0.0,
+   "min_gap_mm": 0.0,
+   "pass": true
+  },
+  "paw_pad_L_on_arm": {
+   "overlap_mm3": 0.0,
+   "pad_points_within_0p3mm_of_arm": 0.424,
+   "pass": true
+  },
+  "paw_pad_R_on_arm": {
+   "overlap_mm3": 0.0,
+   "pad_points_within_0p3mm_of_arm": 0.418,
+   "pass": true
+  }
+ },
+ "summary": {
+  "parts_pass": true,
+  "loose_island_parts": [],
+  "overlaps_over_0p2mm": [
+   "dummy_servo_yaw|dummy_horn_yaw 34.626 mm3 depth 2.0"
+  ],
+  "mating_pass": {
+   "torso_seam_screws": true,
+   "torso_seam_lip": true,
+   "head_seam_screws": true,
+   "head_seam_lip": true,
+   "paw_pad_L_on_arm": true,
+   "paw_pad_R_on_arm": true
+  }
+ }
+}

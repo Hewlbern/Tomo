@@ -151,7 +151,7 @@ SPK=[30,5,20]; SPK_C=[0,38,64];     // Adafruit 3923 Mini Oval 8 Ω 1 W, 30 x 20
 // Adafruit 3006 MAX98357A published 19.4 x 17.8 x 3.0, plus ~8 mm for the post-2024 terminal block.
 AMP=[19.4,17.8,3.0]; AMP_HEAD=8.0;
 // Adafruit 3421 SPH0645LM4H breakout 16.7 x 12.7 x 1.8, bottom-ported, aligned to the mic hole.
-MIC=[16.7,12.7,1.8];
+MIC=[16.7,12.7,1.8]; MIC_Z=78;   // print fix: was z 80, the board top (86.35) ran 1.35 mm into the yaw collar flange (z 85)
 
 EGG_NP=72;
 function egg_prof(o)=concat([[0,o]],[for(i=[1:EGG_NP-1]) let(t=-90+180*i/EGG_NP)
@@ -208,12 +208,19 @@ TAB_Z=23; TAB_X=29;             // v4: tray tabs moved from (x=±34, z=40) to (x
 module torso_shell() intersection(){ difference(){ tegg(); tegg(tw); } body_region(); }
 module torso_add(){ intersection(){ tegg(0.1); union(){
   for(p=tboss) translate([p[0],0,p[1]]) rotate([90,0,0]) hull(){ cylinder(d=7,h=16,center=true); translate([sign(p[0])*12,0,0]) cylinder(d=7,h=16,center=true);}
-  for(p=cboss) translate([p[0],p[1],tcut-10]) hull(){ cylinder(d=7,h=10); translate([0,sign(p[1])*24,0]) cylinder(d=7,h=10);}
+  // print fix: the front-right (+x,-y) collar boss used to run its rib out along -y, straight through the mic pocket
+  // slot (x 9.4..26.7, y -31.8..-29.2), which cut it off: its inner end with the M2.5 pilot was a loose body in
+  // torso_front.stl. That one rib now runs out along +x to the wall instead, clear of the mic pocket.
+  for(p=cboss) translate([p[0],p[1],tcut-10]) hull(){ cylinder(d=7,h=10);
+    translate((p[0]>0 && p[1]<0) ? [24,0,0] : [0,sign(p[1])*24,0]) cylinder(d=7,h=10);}
   for(sx=[-1,1]) translate([sx*TAB_X,1.5,TAB_Z]) cube([14,10,12],center=true);
   // mini-speaker frame on the inside of the back wall (speaker glued / foam-taped into the pocket)
   translate([SPK_C[0],SPK_C[1]+2.5,SPK_C[2]]) cube([SPK[0]+4,SPK[1]+6,SPK[2]+4],center=true);
   // mic pocket boss
-  translate([18,-28,80]) rotate([90,0,0]) cylinder(d=8,h=8,center=true);
+  // print fix: the old Ø8 boss sat 8 mm inboard of the wall, so the mic slot cut it into loose islands and the board
+  // floated in air. Now a solid block from the curved wall in to a flat face at y -29.2, with the recess cut into it.
+  intersection(){ translate([18-(MIC[0]+4.6)/2,-50,MIC_Z-(MIC[1]+4.6)/2]) cube([MIC[0]+4.6,50-29.2,MIC[1]+4.6]);
+                  translate([-100,-100,0]) cube([200,200,tcut-0.01]); }
 }}}
 module torso_cuts_shared(){
   for(sx=[-1,1]) translate([sx*TAB_X,1.5,TAB_Z]) cube([10.6,3.6,10.6],center=true);   // 0.3 mm per side around 10x3x10 tab
@@ -222,8 +229,8 @@ module torso_cuts_shared(){
   translate(SPK_C) cube([SPK[0]+0.6,SPK[1]+0.6,SPK[2]+0.6],center=true);
   translate([SPK_C[0],SPK_C[1]-5,SPK_C[2]]) cube([SPK[0]-4,8,SPK[2]-4],center=true);
   for(i=[-2:2],k=[-1:1]) translate([SPK_C[0]+i*5,SPK_C[1],SPK_C[2]+k*5]) rotate([-90,0,0]) cylinder(d=2.2,h=20);
-  translate([18,-TD/2,80]) rotate([90,0,0]) cylinder(d=2.4,h=30,center=true);
-  translate([18,-30.5,80]) cube([MIC[0]+0.6,2.6,MIC[1]+0.6],center=true);
+  translate([18,-TD/2,MIC_Z]) rotate([90,0,0]) cylinder(d=2.4,h=30,center=true);
+  translate([18,-30.4,MIC_Z]) cube([MIC[0]+0.6,2.8,MIC[1]+0.6],center=true);   // recess y -31.8..-29.0, open to the inside face
   // webbing slots (optional strap mount on the back)
   for(z=[15.5,30.5]) translate([0,36,z]) cube([22,28,3.2],center=true);
   // bench grommet + vents (v4: vents moved inboard of the shoulder pods)
@@ -285,7 +292,7 @@ module tray() difference(){
     for(sx=[-1,1]) translate([sx*TAB_X,1.5,TAB_Z]) cube([10,3,10],center=true);
     for(sx=[-1,1],sz=[-1,1]) translate([sx*pi_holes[0]/2,-2,pi_z+sz*pi_holes[1]/2]) rotate([90,0,0]) cylinder(d=5,h=4,center=true);
     translate([0,9.9,23]) cube([36,14.2,6],center=true);                          // wrap bar
-    translate([0,6.5,42]) cube([AMP[0]+4,6,AMP[1]+AMP_HEAD+4],center=true);       // amp pocket on the +y face of the spine
+    translate([0,6.0,42]) cube([AMP[0]+4,7,AMP[1]+AMP_HEAD+4],center=true);       // amp pocket on the +y face of the spine (print fix: was y 3.5..9.5, 0.5 mm off the spine = loose body; now y 2.5..9.5, fused)
   }
   for(sx=[-1,1],sz=[-1,1]) translate([sx*pi_holes[0]/2,0,pi_z+sz*pi_holes[1]/2]) rotate([90,0,0]) cylinder(d=M25_CLR,h=12,center=true);
   for(sx=[-1,1]) translate([sx*26,1.5,50]) cube([4,6,2.5],center=true);           // wire slots
@@ -302,7 +309,7 @@ SKIRT_OD=50.6;
 WASH_T=0.8; WASH_ID=35; WASH_OD=43.0;
 WASH_Z0=JRN_Z1; WASH_Z1=JRN_Z1+WASH_T;   // 97.4..98.2
 FLOOR_Z=WASH_Z1+AXIAL_GAP;               // 98.5
-RET_Z0=tcut+3.6; RET_H=3.05;             // top 91.65, play vs journal lip at 92.0 = 0.35
+RET_Z0=tcut+3.6; RET_H=3.05; RET_OD=44.4;             // top 91.65, play vs journal lip at 92.0 = 0.35
 module yaw_collar() difference(){
   union(){
     translate([0,0,tcut]) cylinder(d=64,h=3);
@@ -331,7 +338,10 @@ module yaw_collar() difference(){
 }
 module yaw_thrust_washer() translate([0,0,WASH_Z0]) difference(){ cylinder(d=WASH_OD,h=WASH_T); translate([0,0,-1]) cylinder(d=WASH_ID,h=WASH_T+2); }
 module yaw_retainer_half(sx=1) rotate(yaw) difference(){
-  intersection(){ translate([0,0,RET_Z0]) difference(){ cylinder(d=48.0,h=RET_H); cylinder(d=39,h=12,center=true);} translate([sx>0?0.4:-100.4,-50,0]) cube([100,100,200]); }
+  // print fix: OD was 48, i.e. 1.65 mm radially INTO the turret skirt wall (skirt bore 44.7): the half-rings could not go
+  // in (307 mm³ overlap each). OD 44.4 slides up into the skirt bore (0.15 radial); the radial M2 threads into the
+  // skirt pilot and pins the ring through its 2.3 clearance hole (r 19.5..22.2 still catches the Ø44 journal lip).
+  intersection(){ translate([0,0,RET_Z0]) difference(){ cylinder(d=RET_OD,h=RET_H); cylinder(d=39,h=12,center=true);} translate([sx>0?0.4:-100.4,-50,0]) cube([100,100,200]); }
   translate([sx*23.8,0,RET_Z0+RET_H/2]) rotate([0,90,0]) cylinder(d=M2_CLR,h=14,center=true);
 }
 // coupler sits ON the horn (no air gap). Disc 1.6 mm, blade 2.0 mm in a 2.7 mm slot (0.35 / side).
@@ -341,7 +351,7 @@ module yaw_coupler() rotate(yaw) difference(){
     translate([0,0,COUP_Z0]) cylinder(d=20,h=1.6);
     translate([-8,-1,COUP_Z0+1.6]) cube([16,2.0,5.2]);   // blade 2.0 thick
   }
-  translate([0,0,yaw_top]) cylinder(d=3,h=24);
+  translate([0,0,yaw_top]) cylinder(d=FS_SPLINE_D+0.8,h=24);   // print fix: was Ø3, the spline tip (Ø4.7) stood 2 mm into the disc; same clearance as tilt_hub
   for(sx=[-1,1]) translate([sx*7,0,yaw_top]) cylinder(d=2.3,h=24);   // clearance for horn screws through the disc
 }
 /* ================= NECK TURRET + HEAD (pan + tilt) ================= */
@@ -383,6 +393,10 @@ IDL_X=[24,27];                                                               // 
 HUB_X0=-TS_X-s_boss[1]-HORN_T;                                               // horn outer face -28.3
 module neck_turret() rotate(yaw) union(){
     for(sy=[-1,1]) translate([-9, sy*(1.0+BLADE_CLR) - (sy<0?2:0), hcut-4]) cube([18,2,8]);   // coupler slot walls (2.7)
+    // print fix: the slot walls floated 5.8 mm inside the cone (separate bodies in the STL, nothing tied them to the
+    // turret). Two 2 mm bars over the blade (z hcut+2..hcut+6.5) run out to the cone / deck ring and carry them.
+    // They sit outside the FPC slot (|y| <= 1.25) and the wire slots (|y| >= 10); blade top is at z 97.1.
+    for(sy=[-1,1]) translate([-20, sy*(1.0+BLADE_CLR) - (sy<0?2:0), hcut+2]) cube([40,2,4.5]);
   difference(){
   union(){
     yaw_skirt_and_cone();
@@ -532,7 +546,7 @@ module dummy_pi() translate([0,-4-pi[1]/2,pi_z]) cube(pi,center=true);
 module dummy_cam() head_pose() translate([0,cam_y,nose_z]) cube(cam,center=true);
 module dummy_speaker() translate(SPK_C) cube(SPK,center=true);                 // Adafruit 3923 30x5x20, 30 along x
 module dummy_amp() translate([0,6.5,42]) cube([AMP[0],3.0,AMP[1]],center=true);
-module dummy_mic() translate([18,-30.5,80]) cube([MIC[0],MIC[2],MIC[1]],center=true);
+module dummy_mic() translate([18,-30.5,MIC_Z]) cube([MIC[0],MIC[2],MIC[1]],center=true);
 module dummies(){ dummy_servo_yaw(); dummy_horn_yaw(); dummy_servo_tilt(); dummy_horn_tilt();
   dummy_pi(); dummy_cam(); dummy_speaker(); dummy_amp(); dummy_mic(); }
 // v3-bear-look SOFT BODY (soft goods, not printed): the fur skin (FUR_SKIN) plus loose fibrefill padding sewn into the

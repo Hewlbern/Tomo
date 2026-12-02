@@ -17,7 +17,7 @@ def bs_keep(args, cwd):                       # never let Studio re-orient or z-
     return _bs(args, cwd)
 B.bs = bs_keep
 PETG = B.PR + '/Tomo Bambu PETG HF.json'; PLA = B.PR + '/Tomo Bambu PLA Matte.json'; TPU = B.PR + '/Tomo Bambu TPU 95A HF (ext spool).json'
-P_MECH = 'Tomo mech PETG-HF 0.20 4w 25gyroid tree35'; P_SHELL = 'Tomo shell PLA-Matte 0.20 1w 10gyroid tree35'; P_PAD = 'Tomo pad TPU95A 0.20 3w 100 nosup'
+P_MECH = 'Tomo mech PETG-HF 0.20 4w 25gyroid tree35'; P_SHELL = 'Tomo shell PLA-Matte 0.20 1w 10gyroid tree35'; P_MECH_PLA = 'Tomo mech PLA-Matte 0.20 4w 25gyroid tree35'; P_PAD = 'Tomo pad TPU95A 0.20 3w 100 nosup'
 
 def pad_rot(side):
     """Paw pads are closed-end TPU sleeves: stand the sleeve axis vertical, closed (paw-tip) end on the bed."""
@@ -61,10 +61,14 @@ PLATES = {  # name: (material, process, filament profile, colour, [(part, (x, y)
                              ('yaw_coupler', (190, 70)), ('yaw_retainer_A', (20, 110)), ('yaw_retainer_B', (60, 110)), ('yaw_thrust_washer', (110, 110))]),
  'P2_tray_arms_PETG-HF':   ('Bambu PETG HF', P_MECH, PETG, '#3A3A3A', [('tray', (20, 30)), ('arm_L', (110, 30)), ('arm_R', (110, 110))]),
  'P3_paw_pads_TPU-ext':    ('Bambu TPU 95A HF (external spool)', P_PAD, TPU, '#C9B79C', [('paw_pad_L', (100, 110)), ('paw_pad_R', (140, 110))]),
+ 'P0_coupon_PLA-Matte':    ('Bambu PLA Matte', P_MECH_PLA, PLA, '#6FA84A', [('coupon', (75, 90))]),
+ 'P1_neck_mech_PLA-Matte': ('Bambu PLA Matte', P_MECH_PLA, PLA, '#6FA84A', [('yaw_collar', (20, 20)), ('neck_turret', (110, 20)), ('tilt_hub', (190, 20)),
+                             ('yaw_coupler', (190, 70)), ('yaw_retainer_A', (20, 110)), ('yaw_retainer_B', (60, 110)), ('yaw_thrust_washer', (110, 110))]),
+ 'P2_tray_arms_PLA-Matte': ('Bambu PLA Matte', P_MECH_PLA, PLA, '#6FA84A', [('tray', (20, 30)), ('arm_L', (110, 30)), ('arm_R', (110, 110))]),
  'P4_torso_shells_PLA-Matte': ('Bambu PLA Matte', P_SHELL, PLA, '#6FA84A', [('torso_front', (15, 70)), ('torso_back', (140, 70))]),
  'P5_head_shells_PLA-Matte':  ('Bambu PLA Matte', P_SHELL, PLA, '#6FA84A', [('head_front', (20, 90)), ('head_back', (140, 90))]),
 }
-SEL = [a for a in sys.argv[1:] if not a.startswith('-')] or list(PLATES)
+SEL = [a for a in sys.argv[1:] if not a.startswith('-')] or [p for p in PLATES if not p.endswith('PLA-Matte') or p.startswith(('P4', 'P5'))]
 audit = json.load(open(D + '/mesh_audit.json')) if os.path.exists(D + '/mesh_audit.json') else {}
 for plate, (mat, proc, fil, col, items) in PLATES.items():
     if plate not in SEL: continue

@@ -34,5 +34,23 @@
   "hours": 1.96,
   "grams": 38.5,
   "warnings": ""
+ },
+ "P0_coupon_PLA-Matte": {
+  "seconds": 3120,
+  "hours": 0.87,
+  "grams": 26.9,
+  "warnings": ""
+ },
+ "P1_neck_mech_PLA-Matte": {
+  "seconds": 6852,
+  "hours": 1.9,
+  "grams": 44.6,
+  "warnings": ""
+ },
+ "P2_tray_arms_PLA-Matte": {
+  "seconds": 4044,
+  "hours": 1.12,
+  "grams": 29.2,
+  "warnings": ""
  }
 }

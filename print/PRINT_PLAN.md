@@ -9,7 +9,54 @@ profiles inside), a `.gcode`, and `_preview.png` / `_top.png` images (support to
 STLs are in `src/`, the profiles in `profiles/`, and the per-part orientation and source hashes in `mesh_audit.json`.
 To rebuild: `python3 prepare.py` (headless Bambu Studio 02.08.02.61).
 
-## Plates (print in this order)
+## Update 2 Dec 2026: the whole build in Bambu Matte PLA (no PETG HF)
+
+Mike printed P5 (head) and P4 (torso) in Matte PLA and wants the rest in the same PLA. P0–P2 were re-sliced with
+`Bambu PLA Matte @BBL P1S 0.4 nozzle`. The structural settings are unchanged, under process
+`Tomo mech PLA-Matte 0.20 4w 25gyroid tree35`: 0.20 mm layers, 4 walls, 5 top / 4 bottom, 25 % gyroid, tree(auto)
+supports at 35°, 5 mm brim. Cooling is the normal PLA profile (220 °C, 55 °C textured plate, fan 100 %); print
+with the door closed. Orientation and placement are the same as the PETG plates.
+
+| # | File (new) | Parts | Time | Filament | Part / support | Status |
+|---|---|---|---|---|---|---|
+| 0 | `P0_coupon_PLA-Matte.3mf` | coupon | 0 h 52 m | 26.9 g | 26.0 / 0.7 g | to print first |
+| 1 | `P1_neck_mech_PLA-Matte.3mf` | yaw_collar, neck_turret, tilt_hub, yaw_coupler, yaw_retainer_A/B, yaw_thrust_washer | 1 h 54 m | 44.6 g | 33.3 / 10.3 g | to print |
+| 2 | `P2_tray_arms_PLA-Matte.3mf` | tray, arm_L, arm_R | 1 h 07 m | 29.2 g | 24.8 / 4.2 g | to print |
+| 3 | `P3_paw_pads_TPU-ext.3mf` | paw_pad_L/R | 0 h 21 m | 2.1 g | — | still TPU (see below) |
+| 4 | `P4_torso_shells_PLA-Matte.3mf` | torso_front/back | — | — | — | **printed** |
+| 5 | `P5_head_shells_PLA-Matte.3mf` | head_front/back | — | — | — | **printed** |
+
+Remaining: P0 + P1 + P2 = **3 h 53 m, 100.7 g of Matte PLA**, plus P3 if the pads stay TPU. The `*_PETG-HF.3mf`
+files are superseded; they stay in the kit in case PETG is wanted later. Each new plate has `_preview.png` and
+`_top.png` next to it.
+
+### PLA cautions for the mechanical parts
+
+- **Heat (servos):** PLA starts to soften at about 55–60 °C. An FS90 runs warm when it moves and gets hot if it
+  stalls, and the pan servo hangs from the yaw_collar hangers while the tilt servo is screwed into the turret
+  cradle. At normal duty this is fine. Keep the firmware clamps (pan ±42°, tilt ±10°) so neither servo sits stalled
+  on a hard stop, use the INA219/eFuse limp-on-overload, and never leave Tomo in a hot car or in sun on a bag. A
+  warped collar or cradle would bind the pan bearing or misalign the tilt axis.
+- **Creep at the shoulder hinge:** the torsion spring holds each arm closed on its printed stop lug all the time
+  (about 112 N·mm at rest and 303 N·mm, about 45 N on the lug face, at the 60° open stop). PLA creeps under
+  constant load, so over weeks the rest angle can drift and the lug can deform, especially when warm. The torso
+  ears are already PLA. Watch the closed angle, and if it drifts, reprint the arms (P2 is about 1 h) or switch the
+  arms to PETG.
+- **Screws into PLA:** the M2.5 horn screws, the M2 retainer screws and the servo self-tappers go into 1.7–2.1 mm
+  pilots. PLA is brittle there, so drive the screws snug, not tight, and don't re-tap holes repeatedly. The
+  thread-formed M3 shoulder pins go into the PLA torso ears: cut the thread once, then leave them.
+- **Small thin parts:** yaw_retainer_A/B (3 mm half-rings with 2.6 mm walls) and the 2 mm coupler blade can snap
+  if levered during assembly or in a drop. Print a spare set; they are 0.9 cm³ each.
+- **Arms:** the band is 6 × 14 mm. PLA is stiffer but less impact-tough than PETG, so it may crack if the arm is
+  forced past the 60° stop or dropped open.
+- **Yaw bearing:** PLA on PLA (journal in skirt, washer) runs fine at these speeds but can squeak or wear. A little
+  dry PTFE lube helps. PLA shrinks less than PETG, so fits land closer to nominal; the P0 coupon confirms the
+  0.35 mm running fit and the 0.3 mm tab/pocket in the actual PLA.
+- **Paw pads:** these need TPU (they squash and give the grip friction). A PLA pad would be rigid and slippery, so
+  P3 stays TPU on the external spool. If there's no TPU, leave the pads off for now (the rigid arm stays 1.4 mm
+  clear of the handle) and add stick-on silicone or felt pads, accepting a weaker grip.
+
+## Original plates (PETG HF plan, 1 Dec)
 
 The times and weights below are the slicer's figures for P1S, 0.4 mm nozzle, textured PEI. The "part" and "support"
 columns are split out from the G-code by feature type.

@@ -1,7 +1,7 @@
 {
  "coupon": {
-  "plate": "P0_coupon_PETG-HF",
-  "material": "Bambu PETG HF",
+  "plate": "P0_coupon_PLA-Matte",
+  "material": "Bambu PLA Matte",
   "source_sha256": "47b4a3c68685405ade70b80ed7ded871a48f8c930a3dae647bfbc0879866c0ae",
   "watertight": true,
   "solids": 1,
@@ -26,8 +26,8 @@
   ]
  },
  "yaw_collar": {
-  "plate": "P1_neck_mech_PETG-HF",
-  "material": "Bambu PETG HF",
+  "plate": "P1_neck_mech_PLA-Matte",
+  "material": "Bambu PLA Matte",
   "source_sha256": "f22685e883ec398ca984c81125b2b89487df00b5df2358b526f53c40e5440008",
   "watertight": true,
   "solids": 1,
@@ -52,8 +52,8 @@
   ]
  },
  "neck_turret": {
-  "plate": "P1_neck_mech_PETG-HF",
-  "material": "Bambu PETG HF",
+  "plate": "P1_neck_mech_PLA-Matte",
+  "material": "Bambu PLA Matte",
   "source_sha256": "4bd5973ba6854544e0770cac0465890061842e67b530b7d7b89efb92831ea55f",
   "watertight": true,
   "solids": 1,
@@ -78,8 +78,8 @@
   ]
  },
  "tilt_hub": {
-  "plate": "P1_neck_mech_PETG-HF",
-  "material": "Bambu PETG HF",
+  "plate": "P1_neck_mech_PLA-Matte",
+  "material": "Bambu PLA Matte",
   "source_sha256": "711bac8e3aa24af96f82e93dd75fc4f14655043b985b5bc2c8c456748440d0db",
   "watertight": true,
   "solids": 1,
@@ -104,8 +104,8 @@
   ]
  },
  "yaw_coupler": {
-  "plate": "P1_neck_mech_PETG-HF",
-  "material": "Bambu PETG HF",
+  "plate": "P1_neck_mech_PLA-Matte",
+  "material": "Bambu PLA Matte",
   "source_sha256": "7e8316fc85297cd63e425ea37bdee43fc1f9d5e6f4b2e105f955f46002e39291",
   "watertight": true,
   "solids": 1,
@@ -130,8 +130,8 @@
   ]
  },
  "yaw_retainer_A": {
-  "plate": "P1_neck_mech_PETG-HF",
-  "material": "Bambu PETG HF",
+  "plate": "P1_neck_mech_PLA-Matte",
+  "material": "Bambu PLA Matte",
   "source_sha256": "dfc47c2b60615d190ce754b92ade5ed3f82b2153179c1c403c9cdad683a91db7",
   "watertight": true,
   "solids": 1,
@@ -156,8 +156,8 @@
   ]
  },
  "yaw_retainer_B": {
-  "plate": "P1_neck_mech_PETG-HF",
-  "material": "Bambu PETG HF",
+  "plate": "P1_neck_mech_PLA-Matte",
+  "material": "Bambu PLA Matte",
   "source_sha256": "890a0a01fd867c782f7d7c01af6765c5fdf05fda3f1700a2b73579ba62d67592",
   "watertight": true,
   "solids": 1,
@@ -182,8 +182,8 @@
   ]
  },
  "yaw_thrust_washer": {
-  "plate": "P1_neck_mech_PETG-HF",
-  "material": "Bambu PETG HF",
+  "plate": "P1_neck_mech_PLA-Matte",
+  "material": "Bambu PLA Matte",
   "source_sha256": "ac2564018e09ad2f03a099c01ea7ba8766303ad54199114dad748b593ca7d9df",
   "watertight": true,
   "solids": 1,
@@ -208,8 +208,8 @@
   ]
  },
  "tray": {
-  "plate": "P2_tray_arms_PETG-HF",
-  "material": "Bambu PETG HF",
+  "plate": "P2_tray_arms_PLA-Matte",
+  "material": "Bambu PLA Matte",
   "source_sha256": "22c2b9b0bd1de46a24d2b971664827790a9aabc0f1ea8381639e395e457a9dce",
   "watertight": true,
   "solids": 1,
@@ -234,8 +234,8 @@
   ]
  },
  "arm_L": {
-  "plate": "P2_tray_arms_PETG-HF",
-  "material": "Bambu PETG HF",
+  "plate": "P2_tray_arms_PLA-Matte",
+  "material": "Bambu PLA Matte",
   "source_sha256": "7a82da3c5b157a546f4fa7547a7404bd62b3768f40d484a8d0f29b0c00ea0b3a",
   "watertight": true,
   "solids": 1,
@@ -260,8 +260,8 @@
   ]
  },
  "arm_R": {
-  "plate": "P2_tray_arms_PETG-HF",
-  "material": "Bambu PETG HF",
+  "plate": "P2_tray_arms_PLA-Matte",
+  "material": "Bambu PLA Matte",
   "source_sha256": "1c680b5d8d3e3d0329327c4ec90933d1b0c57955fe2ebf30bce5a09d78ea0301",
   "watertight": true,
   "solids": 1,

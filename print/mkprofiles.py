@@ -18,6 +18,9 @@ def proc(name, **kw):
 # Mechanism / structural PETG HF: strong, 4 walls, 25% gyroid, tree supports where needed
 proc('Tomo mech PETG-HF 0.20 4w 25gyroid tree35', wall_loops='4', sparse_infill_density='25%', sparse_infill_pattern='gyroid',
      top_shell_layers='5', bottom_shell_layers='4', enable_support='1')
+# Same structural settings for the all-Matte-PLA build (Mike, 2 Dec): PLA filament profile supplies normal PLA cooling
+proc('Tomo mech PLA-Matte 0.20 4w 25gyroid tree35', wall_loops='4', sparse_infill_density='25%', sparse_infill_pattern='gyroid',
+     top_shell_layers='5', bottom_shell_layers='4', enable_support='1')
 # Coupon: same as mech, so the fit test is representative
 # Cosmetic shells, matte PLA: light profile (weight budget assumed 1 perimeter/face + 10%); 2 walls on a 2.4 mm wall ~ 1.8 mm of perimeter
 proc('Tomo shell PLA-Matte 0.20 1w 10gyroid tree35', wall_loops='1', sparse_infill_density='10%', sparse_infill_pattern='gyroid',

@@ -32,8 +32,13 @@ def fil(sysname, name, colour, **kw):
     f=resolve('filament',sysname); g=copy.deepcopy(f)
     g.update(name=name, inherits=f['name'], filament_settings_id=[name], filament_colour=[colour], **{'from':'User'})
     g['compatible_printers']=['Bambu Lab P1S 0.4 nozzle']; g.update(**kw); save(g); return g
+# P5 head-seam fix: same structural settings as the P1/P2 PLA plates, plus detect_thin_wall so
+# any leftover thin land still toolpaths; filament is Bambu PLA Basic (green, AMS A3)
+proc('Tomo shell PLA-Basic 0.20 4w 25gyroid tree35', wall_loops='4', sparse_infill_density='25%', sparse_infill_pattern='gyroid',
+     top_shell_layers='5', bottom_shell_layers='4', enable_support='1', detect_thin_wall='1')
 fil('Bambu PETG HF @BBL P1S 0.4 nozzle','Tomo Bambu PETG HF','#3A3A3A')
 fil('Bambu PLA Matte @BBL P1S 0.4 nozzle','Tomo Bambu PLA Matte','#6FA84A')
+fil('Bambu PLA Basic @BBL P1S 0.4 nozzle','Tomo Bambu PLA Basic','#00AE42')
 t=fil('Bambu TPU 95A HF @BBL P1S','Tomo Bambu TPU 95A HF (ext spool)','#C9B79C')
 t['filament_max_volumetric_speed']=['6']*len(t['filament_max_volumetric_speed']); save(t)
 print('ok')

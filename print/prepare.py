@@ -16,8 +16,8 @@ def bs_keep(args, cwd):                       # never let Studio re-orient or z-
     if '--orient' in args: args[args.index('--orient') + 1] = '0'
     return _bs(args, cwd)
 B.bs = bs_keep
-PETG = B.PR + '/Tomo Bambu PETG HF.json'; PLA = B.PR + '/Tomo Bambu PLA Matte.json'; TPU = B.PR + '/Tomo Bambu TPU 95A HF (ext spool).json'
-P_MECH = 'Tomo mech PETG-HF 0.20 4w 25gyroid tree35'; P_SHELL = 'Tomo shell PLA-Matte 0.20 1w 10gyroid tree35'; P_MECH_PLA = 'Tomo mech PLA-Matte 0.20 4w 25gyroid tree35'; P_PAD = 'Tomo pad TPU95A 0.20 3w 100 nosup'
+PETG = B.PR + '/Tomo Bambu PETG HF.json'; PLA = B.PR + '/Tomo Bambu PLA Matte.json'; PLA_BASIC = B.PR + '/Tomo Bambu PLA Basic.json'; TPU = B.PR + '/Tomo Bambu TPU 95A HF (ext spool).json'
+P_MECH = 'Tomo mech PETG-HF 0.20 4w 25gyroid tree35'; P_SHELL = 'Tomo shell PLA-Matte 0.20 1w 10gyroid tree35'; P_MECH_PLA = 'Tomo mech PLA-Matte 0.20 4w 25gyroid tree35'; P_SHELL_FIX = 'Tomo shell PLA-Basic 0.20 4w 25gyroid tree35'; P_PAD = 'Tomo pad TPU95A 0.20 3w 100 nosup'
 
 def pad_rot(side):
     """Paw pads are closed-end TPU sleeves: stand the sleeve axis vertical, closed (paw-tip) end on the bed."""
@@ -67,6 +67,7 @@ PLATES = {  # name: (material, process, filament profile, colour, [(part, (x, y)
  'P2_tray_arms_PLA-Matte': ('Bambu PLA Matte', P_MECH_PLA, PLA, '#6FA84A', [('tray', (20, 30)), ('arm_L', (110, 30)), ('arm_R', (110, 110))]),
  'P4_torso_shells_PLA-Matte': ('Bambu PLA Matte', P_SHELL, PLA, '#6FA84A', [('torso_front', (15, 70)), ('torso_back', (140, 70))]),
  'P5_head_shells_PLA-Matte':  ('Bambu PLA Matte', P_SHELL, PLA, '#6FA84A', [('head_front', (20, 90)), ('head_back', (140, 90))]),
+ 'P5_head_shells_PLA-fix':    ('Bambu PLA Basic', P_SHELL_FIX, PLA_BASIC, '#00AE42', [('head_front', (20, 90)), ('head_back', (140, 90))]),
 }
 SEL = [a for a in sys.argv[1:] if not a.startswith('-')] or [p for p in PLATES if not p.endswith('PLA-Matte') or p.startswith(('P4', 'P5'))]
 audit = json.load(open(D + '/mesh_audit.json')) if os.path.exists(D + '/mesh_audit.json') else {}
@@ -91,6 +92,38 @@ for plate, (mat, proc, fil, col, items) in PLATES.items():
             a, b = np.array(bb[i]), np.array(bb[j])
             assert not (np.all(a[0, :2] - 8 < b[1, :2]) and np.all(b[0, :2] - 8 < a[1, :2])), (plate, items[i][0], items[j][0])
 json.dump(audit, open(D + '/mesh_audit.json', 'w'), indent=1)
+
+def set_ams_slot(name, slot):
+    """Point the project's single filament at AMS slot N (1=A1 .. 4=A4) in the 3mf and standalone gcode."""
+    import zipfile, hashlib, re
+    src = f'{D}/{name}.3mf'
+    z = zipfile.ZipFile(src)
+    files = {i.filename: z.read(i.filename) for i in z.infolist()}
+    order = [i.filename for i in z.infolist()]
+    ps = files['Metadata/project_settings.config'].decode()
+    ps, n = re.subn(r'("filament_map"\s*:\s*\[\s*)"\d+"(\s*\])', rf'\1"{slot}"\2', ps, count=1)
+    assert n == 1, n
+    files['Metadata/project_settings.config'] = ps.encode()
+    si = files['Metadata/slice_info.config'].decode()
+    si, n = re.subn(r'(filament_maps" value=")\d+(")', rf'\g<1>{slot}\2', si, count=1)
+    assert n == 1, n
+    files['Metadata/slice_info.config'] = si.encode()
+    gc = files['Metadata/plate_1.gcode'].decode()
+    gc, n = re.subn(r'(; filament_map = )\d+', rf'\g<1>{slot}', gc, count=1)
+    assert n == 1, n
+    files['Metadata/plate_1.gcode'] = gc.encode()
+    files['Metadata/plate_1.gcode.md5'] = hashlib.md5(files['Metadata/plate_1.gcode']).hexdigest().upper().encode()
+    with zipfile.ZipFile(src, 'w', zipfile.ZIP_DEFLATED) as zo:
+        for k in order:
+            zo.writestr(k, files[k])
+    gp = f'{D}/{name}.gcode'
+    if os.path.isfile(gp):
+        g = open(gp).read()
+        g, n = re.subn(r'(; filament_map = )\d+', rf'\g<1>{slot}', g, count=1)
+        assert n == 1, n
+        open(gp, 'w').write(g)
+
+AMS_SLOT = {'P5_head_shells_PLA-fix': 3}  # green PLA Basic in AMS A3
 if '--orient-only' in sys.argv: sys.exit(0)
 B.PLATES = {n: dict(files=[p + '.stl' for p, _ in items], proc=proc, fil=[fil], fid=1, colors={1: col}, over={})
             for n, (mat, proc, fil, col, items) in PLATES.items()}
@@ -102,4 +135,5 @@ for n in SEL:
                   grams=round(sum(f['total_used_g'] for f in p['filaments']), 1), warnings=p.get('warning_message') or '')
     g = f'{D}/work/{n}/plate_1.gcode'
     if os.path.isfile(g): shutil.copy2(g, f'{D}/{n}.gcode')
+    if n in AMS_SLOT: set_ams_slot(n, AMS_SLOT[n])
     print(n, est[n], flush=True); json.dump(est, open(D + '/estimates.json', 'w'), indent=1)

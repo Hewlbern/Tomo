@@ -30,6 +30,31 @@ Remaining: P0 + P1 + P2 = **3 h 53 m, 100.7 g of Matte PLA**, plus P3 if the pad
 files are superseded; they stay in the kit in case PETG is wanted later. Each new plate has `_preview.png` and
 `_top.png` next to it.
 
+
+## Update 4 Dec 2026: P5 head-seam reprint (do not start the print from this kit)
+
+The printed `P5_head_shells_PLA-Matte` halves do not close. The closed mid-wall groove left 0.30 mm lands,
+thinner than one 0.42 mm extrusion; with thin-wall detection off, the slicer dropped the front rim in the
+groove band (~1.45 mm short). The back lip is present but has no groove to enter. Details and salvage advice
+are in `print/HEAD_SEAM.md`.
+
+The CAD is now an inner rebate (0.85 mm outer land, 0.35 mm side / 0.40 mm axial clearance). Re-slice:
+
+| File | Parts | Material (AMS) | Process | Time | Filament | Part / support |
+|---|---|---|---|---|---|---|
+| `P5_head_shells_PLA-fix.3mf` | head_front, head_back | Bambu PLA Basic, official green `#00AE42`, **AMS slot A3** | `Tomo shell PLA-Basic 0.20 4w 25gyroid tree35` (same 4 walls / 25 % gyroid / tree 35 / 0.15 mm elephant foot as the P1/P2 PLA plates, `detect_thin_wall` on) | **2 h 9 m** | **48.5 g** | 37.7 / 10.7 g |
+
+Kit path: `/workspace/tomo_print_kit/P5_head_shells_PLA-fix.3mf` (plus `.gcode`, `_preview.png`, `_top.png`).
+CAD cross-section of the old groove vs the new rebate: `print/seam_old_vs_new.png` and
+`P5_head_shells_PLA-fix_seam_old_vs_new.png` next to the 3MF. Front toolpaths in the joint band:
+`print/renders/P5_head_shells_PLA-fix_seam_toolpaths.png` (old = bosses only; new = continuous land).
+Orientation is unchanged (dome down, seam up). Heavier than the original 1-wall / 10 % P5 (1 h 58 m, 38.5 g)
+because this plate uses the structural P1/P2 settings.
+
+The torso uses the same closed-groove numbers (0.30 mm lands). P4's gcode also dropped the front rim in the
+groove band, but the four bosses still meet and Mike reported no fit complaint. The torso CAD and 3MF were
+**not** changed; do not reprint P4 unless a flush skin joint is wanted later.
+
 ### PLA cautions for the mechanical parts
 
 - **Heat (servos):** PLA starts to soften at about 55–60 °C. An FS90 runs warm when it moves and gets hot if it

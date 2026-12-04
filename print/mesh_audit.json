@@ -390,12 +390,12 @@
   ]
  },
  "head_front": {
-  "plate": "P5_head_shells_PLA-Matte",
-  "material": "Bambu PLA Matte",
-  "source_sha256": "85059badfa0bbdf8930c057887db04b615380c7369afbc7bd8e5bf0e6ca39abc",
+  "plate": "P5_head_shells_PLA-fix",
+  "material": "Bambu PLA Basic",
+  "source_sha256": "aacc1ad4ff50c0007036fbf2690909d3adb07bafd92dbe92871d5775985aceb3",
   "watertight": true,
   "solids": 1,
-  "volume_cm3": 15.53,
+  "volume_cm3": 15.28,
   "orientation": "dome down, seam face up",
   "print_extents_mm": [
    89.0,
@@ -416,17 +416,17 @@
   ]
  },
  "head_back": {
-  "plate": "P5_head_shells_PLA-Matte",
-  "material": "Bambu PLA Matte",
-  "source_sha256": "15e2e535081f0b29f4068c64a9b06bf031e330f38b9c3c8b4e03ffd1d387898c",
+  "plate": "P5_head_shells_PLA-fix",
+  "material": "Bambu PLA Basic",
+  "source_sha256": "fa3f8388e7ac462c3e2122ae79a7f2cbd9342661ca74b275978c6458a6ae5653",
   "watertight": true,
   "solids": 1,
-  "volume_cm3": 16.35,
+  "volume_cm3": 16.22,
   "orientation": "dome down, seam face + lip up",
   "print_extents_mm": [
    89.0,
    48.6,
-   45.7
+   45.5
   ],
   "bed_bounds_mm": [
    [
@@ -437,7 +437,7 @@
    [
     229.0,
     138.6,
-    45.7
+    45.5
    ]
   ]
  }

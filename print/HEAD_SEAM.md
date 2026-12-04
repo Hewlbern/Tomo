@@ -34,3 +34,36 @@ runs near the outer skin for a short stretch — same rim region as the old
 design, no collision.
 
 Cross-section (old closed groove vs new rebate): `print/seam_old_vs_new.png`.
+
+## Torso (same closed-groove design; not changed)
+
+`seam_male_torso` / `seam_fem_torso` still use `LIP_IN=0.55`, `LIP_W=1.30`, `SEAM_LIP_CLR=0.25`.
+Measured lands on the current torso STLs: outer **0.298–0.301 mm** at 40/40 stations, inner
+**0.299–0.301 mm** where the groove is closed (28/30 < 0.42 mm). That is the same CAD risk as the head.
+
+P4 gcode confirms it: in the groove-depth band the front rim toolpaths were dropped (only the bosses
+print up to the seam). Mike said the torso printed fine, and it can still be screwed together on the
+four bosses with a ~1.45 mm skin gap (the 1.2 mm lip does not bottom; ~0.25 mm spare to the recessed
+wall). Fur will hide most of that gap. **Do not reprint P4** unless a flush rim is wanted later; the
+same rebate fix would apply.
+
+## Re-slice (not started on the printer)
+
+`/workspace/tomo_print_kit/P5_head_shells_PLA-fix.3mf` — Bambu PLA Basic, official green `#00AE42`,
+AMS slot A3, process `Tomo shell PLA-Basic 0.20 4w 25gyroid tree35` (`detect_thin_wall` on, otherwise
+the same 4 walls / 25 % gyroid / tree 35 as the P1/P2 PLA plates). Dome-down / seam-up is unchanged.
+
+- Time / filament: **2 h 9 m, 48.5 g** (37.7 g part / 10.7 g support). The original 1-wall / 10 % P5 was 1 h 58 m, 38.5 g.
+- Previews: `print/renders/P5_head_shells_PLA-fix_preview.png`, `_top.png`
+- Joint-band toolpaths (old bosses-only vs new continuous land): `print/renders/P5_head_shells_PLA-fix_seam_toolpaths.png`
+- CAD seam comparison: `print/seam_old_vs_new.png`
+
+## Salvage of the already-printed P5 halves
+
+Do **not** file the back lip hoping the halves will close flush. The missing feature is about **1.45 mm of
+front rim**, not an oversize lip. Sanding away the 1.2 mm lip cannot restore the front wall.
+
+The lip can sit in the recessed front wall without hitting the floor (~**0.25 mm** spare). The four M2.5
+bosses still meet and will hold the halves; expect a **~1.45 mm gap at the outer skin**. Optional: glue the
+lip to that recessed face and fill the skin gap (or hide it under fur). A reprint of at least the front
+from `P5_head_shells_PLA-fix.3mf` is needed for a proper flush joint.

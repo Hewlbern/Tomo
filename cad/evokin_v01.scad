@@ -194,8 +194,25 @@ module torso_ribbon(inset, thick) difference(){ tegg(inset); tegg(inset+thick); 
 module head_ribbon(inset, thick) difference(){ hegg(inset); hegg(inset+thick); }
 module seam_male_torso() intersection(){ torso_ribbon(LIP_IN, LIP_W); translate([-80,-LIP_H,-5]) cube([160,LIP_H,160]); body_region(); }
 module seam_fem_torso()  intersection(){ torso_ribbon(LIP_IN-SEAM_LIP_CLR, LIP_W+2*SEAM_LIP_CLR); translate([-80,-(LIP_H+SEAM_LIP_CLR),-5]) cube([160,LIP_H+SEAM_LIP_CLR+0.2,160]); body_region(); }
-module seam_male_head()  intersection(){ head_ribbon(LIP_IN, LIP_W); translate([-80,-LIP_H,-5]) cube([160,LIP_H,200]); cap_region(); }
-module seam_fem_head()   intersection(){ head_ribbon(LIP_IN-SEAM_LIP_CLR, LIP_W+2*SEAM_LIP_CLR); translate([-80,-(LIP_H+SEAM_LIP_CLR),-5]) cube([160,LIP_H+SEAM_LIP_CLR+0.2,200]); cap_region(); }
+/* Head seam fix (Dec 2026): the closed groove split the 2.4 mm wall into a 0.30 mm outer land + 1.8 mm groove + 0.30 mm
+   inner land. Both lands are thinner than one 0.42 mm extrusion, so the slicer (detect_thin_wall off) dropped them and the
+   printed front half had NO groove: the lip bottomed on the solid wall 1.45 mm below the seam and held the seam ~1.2 mm open.
+   New head joint = inner REBATE: the front half keeps one solid outer land H_LAND thick and the groove is open to the inside,
+   so every printed wall is >= 0.85 mm. Lip/rebate side clearance 0.35 mm, axial gap 0.40 mm, 45 deg lead-in chamfers. */
+H_LAND=0.85; H_CLR=0.35; H_LIP_W=0.85; H_LIP_H=1.00; H_REB_D=1.40; H_CH=0.30;
+module seam_male_head() union(){
+  intersection(){ head_ribbon(H_LAND+H_CLR, H_LIP_W); translate([-80,-H_LIP_H,-5]) cube([160,H_LIP_H,200]); cap_region(); }
+  // 45 deg chamfer on the lip tip (outer and inner edges), 5 slices
+  for(i=[0:4]) let(c=H_CH*(i+0.5)/5) intersection(){ head_ribbon(H_LAND+H_CLR+c, H_LIP_W-2*c);
+     translate([-80,-(H_LIP_H+H_CH)+H_CH*i/5,-5]) cube([160,H_CH/5+0.001,200]); cap_region(); }
+}
+module seam_fem_head() union(){
+  // rebate: removes everything inboard of the outer land, open to the inside
+  intersection(){ head_ribbon(H_LAND, 30); translate([-80,-H_REB_D,-5]) cube([160,H_REB_D,200]); cap_region(); }
+  // 45 deg chamfer on the rebate mouth (outer land inner edge)
+  for(i=[0:4]) let(c=H_CH*(i+0.5)/5) intersection(){ head_ribbon(H_LAND-c, 30);
+     translate([-80,-H_CH+H_CH*i/5,-5]) cube([160,H_CH/5+0.001,200]); cap_region(); }
+}
 module seam_chamfer_torso() intersection(){ difference(){ tegg(-SEAM_CHAMFER); tegg(0); } translate([-80,-0.5,-5]) cube([160,1.0,160]); body_region(); }
 module seam_chamfer_head()  intersection(){ difference(){ hegg(-SEAM_CHAMFER); hegg(0); } translate([-80,-0.5,-5]) cube([160,1.0,200]); cap_region(); }
 

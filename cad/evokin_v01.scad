@@ -201,10 +201,11 @@ module seam_fem_torso()  intersection(){ torso_ribbon(LIP_IN-SEAM_LIP_CLR, LIP_W
    so every printed wall is >= 0.85 mm. Lip/rebate side clearance 0.35 mm, axial gap 0.40 mm, 45 deg lead-in chamfers. */
 H_LAND=0.85; H_CLR=0.35; H_LIP_W=0.85; H_LIP_H=1.00; H_REB_D=1.40; H_CH=0.30;
 module seam_male_head() union(){
-  intersection(){ head_ribbon(H_LAND+H_CLR, H_LIP_W); translate([-80,-H_LIP_H,-5]) cube([160,H_LIP_H,200]); cap_region(); }
-  // 45 deg chamfer on the lip tip (outer and inner edges), 5 slices
-  for(i=[0:4]) let(c=H_CH*(i+0.5)/5) intersection(){ head_ribbon(H_LAND+H_CLR+c, H_LIP_W-2*c);
-     translate([-80,-(H_LIP_H+H_CH)+H_CH*i/5,-5]) cube([160,H_CH/5+0.001,200]); cap_region(); }
+  // rectangular lip down to y=-(H_LIP_H-H_CH); the tip chamfer stays *inside* H_LIP_H so axial gap remains H_REB_D-H_LIP_H = 0.40
+  intersection(){ head_ribbon(H_LAND+H_CLR, H_LIP_W); translate([-80,-(H_LIP_H-H_CH),-5]) cube([160,H_LIP_H-H_CH,200]); cap_region(); }
+  // 45 deg chamfer on the lip tip (outer and inner edges), 5 slices, within y in [-H_LIP_H, -(H_LIP_H-H_CH)]
+  for(i=[0:4]) let(c=H_CH*(4-i+0.5)/5) intersection(){ head_ribbon(H_LAND+H_CLR+c, H_LIP_W-2*c);
+     translate([-80,-H_LIP_H+H_CH*i/5,-5]) cube([160,H_CH/5+0.001,200]); cap_region(); }
 }
 module seam_fem_head() union(){
   // rebate: removes everything inboard of the outer land, open to the inside

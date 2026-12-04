@@ -485,9 +485,9 @@
   },
   "head_front": {
    "windows": 7,
-   "volume_before_mm3": 18322.0,
-   "volume_after_mm3": 15534.0,
-   "removed_pct": 15.2,
+   "volume_before_mm3": 18068.0,
+   "volume_after_mm3": 15281.0,
+   "removed_pct": 15.4,
    "list": [
     {
      "psi": 218.571,
@@ -591,9 +591,9 @@
   },
   "head_back": {
    "windows": 10,
-   "volume_before_mm3": 20326.0,
-   "volume_after_mm3": 16347.0,
-   "removed_pct": 19.6,
+   "volume_before_mm3": 20203.0,
+   "volume_after_mm3": 16225.0,
+   "removed_pct": 19.7,
    "list": [
     {
      "psi": 38.571,

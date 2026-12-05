@@ -197,7 +197,7 @@ module head_ribbon(inset, thick) difference(){ hegg(inset); hegg(inset+thick); }
    printed front half had NO groove: the lip bottomed on the solid wall 1.45 mm below the seam and held the seam ~1.2 mm open.
    New head joint = inner REBATE: the front half keeps one solid outer land H_LAND thick and the groove is open to the inside,
    so every printed wall is >= 0.85 mm. Lip/rebate side clearance 0.35 mm, axial gap 0.40 mm, 45 deg lead-in chamfers. */
-H_LAND=0.85; H_CLR=0.35; H_LIP_W=0.85; H_LIP_H=1.00; H_REB_D=1.40; H_CH=0.30;
+H_LAND=0.85; H_CLR=0.35; H_LIP_W=0.85; H_LIP_H=1.00; H_REB_D=1.40; H_CH=0.30; H_REB_W=2.4-H_LAND+0.05;   // head wall 2.4 (head_shell)
 module seam_male_head() union(){
   // rectangular lip down to y=-(H_LIP_H-H_CH); the tip chamfer stays *inside* H_LIP_H so axial gap remains H_REB_D-H_LIP_H = 0.40
   intersection(){ head_ribbon(H_LAND+H_CLR, H_LIP_W); translate([-80,-(H_LIP_H-H_CH),-5]) cube([160,H_LIP_H-H_CH,200]); cap_region(); }
@@ -206,10 +206,11 @@ module seam_male_head() union(){
      translate([-80,-H_LIP_H+H_CH*i/5,-5]) cube([160,H_CH/5+0.001,200]); cap_region(); }
 }
 module seam_fem_head() union(){
-  // rebate: removes everything inboard of the outer land, open to the inside
-  intersection(){ head_ribbon(H_LAND, 30); translate([-80,-H_REB_D,-5]) cube([160,H_REB_D,200]); cap_region(); }
+  // rebate: wall band inboard of the outer land (H_LAND .. 2.4+0.05 from the skin), open to the inside face of the wall.
+  // Limited to the wall (was 30 mm deep, which trimmed the head_front screw bosses 1.4 mm short of the seam).
+  intersection(){ head_ribbon(H_LAND, H_REB_W); translate([-80,-H_REB_D,-5]) cube([160,H_REB_D,200]); cap_region(); }
   // 45 deg chamfer on the rebate mouth (outer land inner edge)
-  for(i=[0:4]) let(c=H_CH*(i+0.5)/5) intersection(){ head_ribbon(H_LAND-c, 30);
+  for(i=[0:4]) let(c=H_CH*(i+0.5)/5) intersection(){ head_ribbon(H_LAND-c, H_REB_W+c);
      translate([-80,-H_CH+H_CH*i/5,-5]) cube([160,H_CH/5+0.001,200]); cap_region(); }
 }
 /* Torso seam fix (Dec 2026): same closed-groove problem as the head (0.30 mm lands dropped by the slicer; P4 front rim

@@ -56,7 +56,7 @@ The CAD is now an inner rebate (0.85 mm outer land, 0.35 mm side / 0.40 mm axial
 
 | File | Parts | Material (AMS) | Process | Time | Filament | Part / support |
 |---|---|---|---|---|---|---|
-| `P5_head_shells_PLA-fix.3mf` | head_front, head_back | Bambu PLA Basic, official green `#00AE42`, **AMS slot A3** | `Tomo shell PLA-Basic 0.20 4w 25gyroid tree35` (same 4 walls / 25 % gyroid / tree 35 / 0.15 mm elephant foot as the P1/P2 PLA plates, `detect_thin_wall` on) | **2 h 9 m** | **48.5 g** | 37.7 / 10.7 g |
+| `P5_head_shells_PLA-fix.3mf` | head_front, head_back | Bambu PLA Basic, official green `#00AE42`, **AMS slot A3** | `Tomo shell PLA-Basic 0.20 4w 25gyroid tree35` (same 4 walls / 25 % gyroid / tree 35 / 0.15 mm elephant foot as the P1/P2 PLA plates, `detect_thin_wall` on) | **2 h 10 m** | **48.8 g** | 38.0 / 10.6 g |
 
 Kit path: `/workspace/tomo_print_kit/P5_head_shells_PLA-fix.3mf` (plus `.gcode`, `_preview.png`, `_top.png`).
 CAD cross-section of the old groove vs the new rebate: `print/seam_old_vs_new.png` and

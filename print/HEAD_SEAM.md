@@ -53,7 +53,7 @@ same rebate fix would apply.
 AMS slot A3, process `Tomo shell PLA-Basic 0.20 4w 25gyroid tree35` (`detect_thin_wall` on, otherwise
 the same 4 walls / 25 % gyroid / tree 35 as the P1/P2 PLA plates). Dome-down / seam-up is unchanged.
 
-- Time / filament: **2 h 9 m, 48.5 g** (37.7 g part / 10.7 g support). The original 1-wall / 10 % P5 was 1 h 58 m, 38.5 g.
+- Time / filament: **2 h 10 m, 48.8 g** (38.0 g part / 10.6 g support; re-sliced 5 Dec with the boss fix). The original 1-wall / 10 % P5 was 1 h 58 m, 38.5 g.
 - Previews: `print/renders/P5_head_shells_PLA-fix_preview.png`, `_top.png`
 - Joint-band toolpaths (old bosses-only vs new continuous land): `print/renders/P5_head_shells_PLA-fix_seam_toolpaths.png`
 - CAD seam comparison: `print/seam_old_vs_new.png`

@@ -239,13 +239,13 @@
    },
    "t6": {
     "head_to_turret": 0.6,
-    "head_to_collar": 5.64,
+    "head_to_collar": 5.77,
     "camera_to_tilt_servo": 33.95,
     "head_to_tilt_servo": 1.5
    },
    "t12": {
     "head_to_turret": 0.6,
-    "head_to_collar": 2.06,
+    "head_to_collar": 1.84,
     "camera_to_tilt_servo": 33.15,
     "head_to_tilt_servo": 1.5
    }
@@ -304,17 +304,17 @@
    },
    "free_hang": {
     "friction_capacity_along_handle_N_mu0p5": 6.1,
-    "slip_safety_factor_vertical_handle": 3.37,
+    "slip_safety_factor_vertical_handle": 3.38,
     "roll_to_hang_com_under_handle": true,
     "note": "Hanging free from a vertical handle upright (nothing under it): slip down the handle is resisted only by friction on the pads and the groove; the COM offset from the handle is carried as a moment by the pad / groove couple."
    }
   },
   "with_battery": {
-   "weight_N": 1.92,
+   "weight_N": 1.91,
    "com_mm": [
     -0.6,
     -2.4,
-    73.1
+    73.0
    ],
    "handle_axis_to_com_mm": 45.9,
    "handle_angle_from_body_vertical_deg": 1.7,
@@ -328,7 +328,7 @@
    },
    "free_hang": {
     "friction_capacity_along_handle_N_mu0p5": 6.1,
-    "slip_safety_factor_vertical_handle": 3.18,
+    "slip_safety_factor_vertical_handle": 3.19,
     "roll_to_hang_com_under_handle": true,
     "note": "Hanging free from a vertical handle upright (nothing under it): slip down the handle is resisted only by friction on the pads and the groove; the COM offset from the handle is carried as a moment by the pad / groove couple."
    }
@@ -337,12 +337,12 @@
    "10.0": {
     "pad_force_total_N": 5.79,
     "into_groove_N": 3.33,
-    "free_hang_slip_SF_no_battery": 3.2
+    "free_hang_slip_SF_no_battery": 3.21
    },
    "12.5": {
     "pad_force_total_N": 6.1,
     "into_groove_N": 3.54,
-    "free_hang_slip_SF_no_battery": 3.37
+    "free_hang_slip_SF_no_battery": 3.38
    },
    "15.0": {
     "pad_force_total_N": 6.45,

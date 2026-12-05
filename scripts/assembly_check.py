@@ -70,7 +70,8 @@ for half, bosses, f, b in (("torso", [(-24, 12), (24, 12), (-30, 79), (30, 79)],
         rows.append(dict(x=x, z=z, hole_clear_front=bool(clear_f), hole_clear_back=bool(clear_b), boss_front=bool(pf), boss_back=bool(pb)))
     mate[f"{half}_seam_screws"] = dict(rows=rows, **{"pass": all(r["hole_clear_front"] and r["hole_clear_back"] and r["boss_front"] and r["boss_back"] for r in rows)})
     # lip/groove: overlap volume and closest approach between halves
-    pts = M[b].sample(20000); d = trimesh.proximity.closest_point(M[f], pts)[1]
+    # chunked: one 20000-point query on the dense rebate meshes needs >9 GB of candidate triangles
+    pts = M[b].sample(20000); d = np.concatenate([trimesh.proximity.closest_point(M[f], pts[i:i + 500])[1] for i in range(0, len(pts), 500)])
     x = trimesh.boolean.intersection([M[f], M[b]], engine="manifold")
     mate[f"{half}_seam_lip"] = dict(overlap_mm3=round(float(x.volume) if len(x.faces) else 0.0, 3),
                                     min_gap_mm=round(float(d.min()), 3), **{"pass": (float(x.volume) if len(x.faces) else 0.0) <= 0.05})

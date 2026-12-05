@@ -12,7 +12,7 @@
     97.9
    ],
    "fits_256_bed": true,
-   "volume_cm3": 39.03,
+   "volume_cm3": 39.13,
    "loose_islands": [],
    "pass": true
   },
@@ -23,11 +23,11 @@
    "internal_voids": 0,
    "extents_mm": [
     92.0,
-    47.2,
+    47.0,
     97.9
    ],
    "fits_256_bed": true,
-   "volume_cm3": 33.94,
+   "volume_cm3": 33.75,
    "loose_islands": [],
    "pass": true
   },
@@ -158,11 +158,11 @@
    "internal_voids": 0,
    "extents_mm": [
     89.0,
-    45.7,
+    45.5,
     48.6
    ],
    "fits_256_bed": true,
-   "volume_cm3": 16.35,
+   "volume_cm3": 16.22,
    "loose_islands": [],
    "pass": true
   },
@@ -177,7 +177,7 @@
     48.6
    ],
    "fits_256_bed": true,
-   "volume_cm3": 15.53,
+   "volume_cm3": 15.28,
    "loose_islands": [],
    "pass": true
   },
@@ -367,12 +367,12 @@
   },
   "paw_pad_L_on_arm": {
    "overlap_mm3": 0.0,
-   "pad_points_within_0p3mm_of_arm": 0.424,
+   "pad_points_within_0p3mm_of_arm": 0.439,
    "pass": true
   },
   "paw_pad_R_on_arm": {
    "overlap_mm3": 0.0,
-   "pad_points_within_0p3mm_of_arm": 0.418,
+   "pad_points_within_0p3mm_of_arm": 0.426,
    "pass": true
   }
  },

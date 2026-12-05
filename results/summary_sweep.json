@@ -68,7 +68,7 @@
    10,
    0,
    0,
-   0.0008
+   0.6921
   ],
   [
    "head_front",
@@ -76,7 +76,7 @@
    10,
    0,
    0,
-   0.0008
+   1.1502
   ],
   [
    "neck_turret",
@@ -99,7 +99,7 @@
   "poses": 537,
   "pair_tests": 155730,
   "aabb_passed_to_boolean": 29984,
-  "seconds": 325.4,
+  "seconds": 376.8,
   "head_yaw_range": [
    -50,
    50,
@@ -773,7 +773,7 @@
    "arm_L_to_torso_front": 0.4,
    "pad_L_to_torso_front": 17.7,
    "arm_R_to_torso_front": 0.4,
-   "pad_R_to_torso_front": 17.7,
+   "pad_R_to_torso_front": 17.69,
    "arm_L_to_arm_R_both_at_angle": 37.01
   },
   "a45": {
@@ -822,13 +822,13 @@
   },
   "t6": {
    "head_to_turret": 0.6,
-   "head_to_collar": 5.64,
+   "head_to_collar": 5.77,
    "camera_to_tilt_servo": 33.95,
    "head_to_tilt_servo": 1.5
   },
   "t12": {
    "head_to_turret": 0.6,
-   "head_to_collar": 2.06,
+   "head_to_collar": 1.84,
    "camera_to_tilt_servo": 33.15,
    "head_to_tilt_servo": 1.5
   }
@@ -1028,36 +1028,36 @@
  },
  "soft_sleeve_squash_mm": {
   "yaw0_tilt0_armL0_armR0": {
-   "torso_front_into_sleeve_L": 9.55,
-   "torso_front_into_sleeve_R": 9.74
+   "torso_front_into_sleeve_L": 9.75,
+   "torso_front_into_sleeve_R": 9.76
   },
   "yaw0_tilt0_armL60_armR60": {
-   "torso_front_into_sleeve_L": 9.76,
-   "torso_front_into_sleeve_R": 9.74
+   "torso_front_into_sleeve_L": 9.75,
+   "torso_front_into_sleeve_R": 9.75
   },
   "yaw42_tilt10_armL0_armR0": {
-   "torso_front_into_sleeve_L": 9.55,
-   "torso_front_into_sleeve_R": 9.74
+   "torso_front_into_sleeve_L": 9.75,
+   "torso_front_into_sleeve_R": 9.76
   },
   "yaw-42_tilt10_armL0_armR0": {
-   "torso_front_into_sleeve_L": 9.55,
-   "torso_front_into_sleeve_R": 9.74
+   "torso_front_into_sleeve_L": 9.75,
+   "torso_front_into_sleeve_R": 9.76
   },
   "yaw42_tilt-10_armL0_armR0": {
-   "torso_front_into_sleeve_L": 9.55,
-   "torso_front_into_sleeve_R": 9.74
+   "torso_front_into_sleeve_L": 9.75,
+   "torso_front_into_sleeve_R": 9.76
   },
   "yaw-42_tilt-10_armL60_armR60": {
-   "torso_front_into_sleeve_L": 9.76,
-   "torso_front_into_sleeve_R": 9.74
+   "torso_front_into_sleeve_L": 9.75,
+   "torso_front_into_sleeve_R": 9.75
   },
   "yaw0_tilt0_armL60_armR0": {
-   "torso_front_into_sleeve_L": 9.76,
-   "torso_front_into_sleeve_R": 9.74
+   "torso_front_into_sleeve_L": 9.75,
+   "torso_front_into_sleeve_R": 9.76
   },
   "yaw0_tilt0_armL0_armR60": {
-   "torso_front_into_sleeve_L": 9.55,
-   "torso_front_into_sleeve_R": 9.74
+   "torso_front_into_sleeve_L": 9.75,
+   "torso_front_into_sleeve_R": 9.75
   }
  },
  "soft_body_squash_mm": {

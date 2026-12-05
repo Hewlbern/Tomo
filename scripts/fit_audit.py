@@ -170,7 +170,7 @@ add("Arm hard stops (printed lug in the knuckle relief)",
     "Print torso_front so the lug is loaded across layers, not in peel. The spring cannot over-rotate past 90° total wind-up (30° preload + 60° open = the 90° catalogue rating).")
 
 # ---------- 2. Seams ----------
-# lip: back ymin < 0, front groove exists (cut into mid-wall)
+# lip: back ymin < 0 (1.0 mm lip), front inner rebate with a 0.85 mm outer land
 tf,tb=M["torso_front"],M["torso_back"]
 hf,hb=M["head_front"],M["head_back"]
 t_overlap=vol_int(tf,tb); h_overlap=vol_int(hf,hb)
@@ -194,11 +194,11 @@ def clr_ok(h): return h and 2.6<=h["dia"]<=3.0
 def pil_ok(h): return h and 1.95<=h["dia"]<=2.25
 t_fast_ok=all(clr_ok(h["front"]) and pil_ok(h["back"]) for h in torso_holes)
 h_fast_ok=all(clr_ok(h["front"]) and pil_ok(h["back"]) for h in head_holes)
-lip_ok=tb.bounds[0][1]<=-1.1 and t_overlap is not None and t_overlap<=0.05
+lip_ok=tb.bounds[0][1]<=-0.95 and t_overlap is not None and t_overlap<=0.05
 add("Torso front ↔ back seam and fasteners",
     "torso_front, torso_back",
-    f"Boolean overlap {t_overlap} mm³. Back ymin={tb.bounds[0][1]:.2f} (male lip 1.2 mm into the front). "
-    f"Front ymax={tf.bounds[1][1]:.2f}. Groove clearance design 0.25 mm. "
+    f"Boolean overlap {t_overlap} mm³. Back ymin={tb.bounds[0][1]:.2f} (male lip 1.0 mm into the front rebate). "
+    f"Front ymax={tf.bounds[1][1]:.2f}. Inner rebate (Dec 2026): 0.85 mm outer land, lip 0.85 x 1.00 mm, 0.35 mm side / 0.40 mm axial clearance, 45° lead-ins. "
     f"0.40 mm outer seam chamfer for elephant-foot. Fasteners M2.5: front clearance 2.8, back pilot 2.1. Holes: {torso_holes}",
     "pass" if lip_ok and t_fast_ok else ("marginal" if lip_ok else "fail"),
     "Optional M2.5 heat-set later: bosses are Ø7.")

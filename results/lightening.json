@@ -7,8 +7,8 @@
  "parts": {
   "torso_front": {
    "windows": 21,
-   "volume_before_mm3": 46708.0,
-   "volume_after_mm3": 39028.0,
+   "volume_before_mm3": 46806.0,
+   "volume_after_mm3": 39126.0,
    "removed_pct": 16.4,
    "list": [
     {
@@ -309,9 +309,9 @@
   },
   "torso_back": {
    "windows": 12,
-   "volume_before_mm3": 38358.0,
-   "volume_after_mm3": 33944.0,
-   "removed_pct": 11.5,
+   "volume_before_mm3": 38168.0,
+   "volume_after_mm3": 33754.0,
+   "removed_pct": 11.6,
    "list": [
     {
      "psi": 30.0,

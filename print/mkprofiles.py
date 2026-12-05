@@ -36,6 +36,14 @@ def fil(sysname, name, colour, **kw):
 # any leftover thin land still toolpaths; filament is Bambu PLA Basic (green, AMS A3)
 proc('Tomo shell PLA-Basic 0.20 4w 25gyroid tree35', wall_loops='4', sparse_infill_density='25%', sparse_infill_pattern='gyroid',
      top_shell_layers='5', bottom_shell_layers='4', enable_support='1', detect_thin_wall='1')
+# P4 torso surface-finish fix (5 Dec): printed seam-down / dome-up so the visible outer skin is
+# self-supporting; supports only from the build plate (they land on the plate or the hidden inner face),
+# 3 interface layers at 0.2 mm top Z gap, finer 0.16 mm layers on the curves, outer wall slowed to
+# 120 mm/s with overhang slowdown, seam pushed to the back (hidden edge), 5 mm outer brim.
+proc('Tomo shell PLA-Basic 0.16 4w 25gyroid bp-tree35', layer_height='0.16', initial_layer_print_height='0.2',
+     wall_loops='4', sparse_infill_density='25%', sparse_infill_pattern='gyroid', top_shell_layers='6', bottom_shell_layers='5',
+     enable_support='1', detect_thin_wall='1', support_on_build_plate_only='1', support_interface_top_layers='3',
+     support_top_z_distance='0.2', seam_position='back', outer_wall_speed=['120','120'], enable_overhang_speed=['1','1'] if isinstance(base.get('enable_overhang_speed'),list) else '1')
 fil('Bambu PETG HF @BBL P1S 0.4 nozzle','Tomo Bambu PETG HF','#3A3A3A')
 fil('Bambu PLA Matte @BBL P1S 0.4 nozzle','Tomo Bambu PLA Matte','#6FA84A')
 fil('Bambu PLA Basic @BBL P1S 0.4 nozzle','Tomo Bambu PLA Basic','#00AE42')

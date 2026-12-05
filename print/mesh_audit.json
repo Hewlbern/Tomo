@@ -344,7 +344,7 @@
   "watertight": true,
   "solids": 1,
   "volume_cm3": 39.13,
-  "orientation": "dome down, seam face (female groove) up; tree support only under the low outer curve near the bed",
+  "orientation": "seam face (rebate) down, dome up: outer skin self-supporting; build-plate-only tree support inside the cavity",
   "print_extents_mm": [
    107.5,
    97.9,
@@ -370,7 +370,7 @@
   "watertight": true,
   "solids": 1,
   "volume_cm3": 33.75,
-  "orientation": "dome down, seam face + male lip up; tree support only under the low outer curve",
+  "orientation": "seam face + 1.0 mm lip down, dome up: outer skin self-supporting; build-plate-only tree support inside the cavity; 5 mm brim",
   "print_extents_mm": [
    92.0,
    97.9,

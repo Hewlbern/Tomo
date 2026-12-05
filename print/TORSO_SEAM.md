@@ -51,3 +51,9 @@ together; expect a ~1.45 mm gap at the outer skin all round the side seam. Glue 
 wanted and fill or hide the gap under the fur. For a flush joint reprint **both** halves from
 `P4_torso_shells_PLA-fix.3mf`: the old 1.2 mm lip (s −1.85 … −0.55 from the skin) would hit the new 0.85 mm land by
 0.30 mm, so a new front does not take the old back.
+
+## Surface finish (5 Dec 2026)
+
+P4-fix is now printed seam-down / dome-up with build-plate-only supports, 0.16 mm layers, back seam and a slower outer wall.
+The causes and before/after support contact are in `PRINT_PLAN.md` ("Surface finish fix") and
+`renders/P4_torso_shells_PLA-fix_support_contact_before_after.png`. Seam-layer toolpaths: `renders/P4_torso_shells_PLA-fix_seam_toolpaths.png`.

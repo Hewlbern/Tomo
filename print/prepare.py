@@ -17,7 +17,7 @@ def bs_keep(args, cwd):                       # never let Studio re-orient or z-
     return _bs(args, cwd)
 B.bs = bs_keep
 PETG = B.PR + '/Tomo Bambu PETG HF.json'; PLA = B.PR + '/Tomo Bambu PLA Matte.json'; PLA_BASIC = B.PR + '/Tomo Bambu PLA Basic.json'; TPU = B.PR + '/Tomo Bambu TPU 95A HF (ext spool).json'
-P_MECH = 'Tomo mech PETG-HF 0.20 4w 25gyroid tree35'; P_SHELL = 'Tomo shell PLA-Matte 0.20 1w 10gyroid tree35'; P_MECH_PLA = 'Tomo mech PLA-Matte 0.20 4w 25gyroid tree35'; P_SHELL_FIX = 'Tomo shell PLA-Basic 0.20 4w 25gyroid tree35'; P_PAD = 'Tomo pad TPU95A 0.20 3w 100 nosup'
+P_MECH = 'Tomo mech PETG-HF 0.20 4w 25gyroid tree35'; P_SHELL = 'Tomo shell PLA-Matte 0.20 1w 10gyroid tree35'; P_MECH_PLA = 'Tomo mech PLA-Matte 0.20 4w 25gyroid tree35'; P_SHELL_FIX = 'Tomo shell PLA-Basic 0.20 4w 25gyroid tree35'; P_SHELL_FINISH = 'Tomo shell PLA-Basic 0.16 4w 25gyroid bp-tree35'; P_PAD = 'Tomo pad TPU95A 0.20 3w 100 nosup'
 
 def pad_rot(side):
     """Paw pads are closed-end TPU sleeves: stand the sleeve axis vertical, closed (paw-tip) end on the bed."""
@@ -68,8 +68,16 @@ PLATES = {  # name: (material, process, filament profile, colour, [(part, (x, y)
  'P4_torso_shells_PLA-Matte': ('Bambu PLA Matte', P_SHELL, PLA, '#6FA84A', [('torso_front', (15, 70)), ('torso_back', (140, 70))]),
  'P5_head_shells_PLA-Matte':  ('Bambu PLA Matte', P_SHELL, PLA, '#6FA84A', [('head_front', (20, 90)), ('head_back', (140, 90))]),
  'P5_head_shells_PLA-fix':    ('Bambu PLA Basic', P_SHELL_FIX, PLA_BASIC, '#00AE42', [('head_front', (20, 90)), ('head_back', (140, 90))]),
- 'P4_torso_shells_PLA-fix':   ('Bambu PLA Basic', P_SHELL_FIX, PLA_BASIC, '#00AE42', [('torso_front', (15, 70)), ('torso_back', (140, 70))]),
+ 'P4_torso_shells_PLA-fix':   ('Bambu PLA Basic', P_SHELL_FINISH, PLA_BASIC, '#00AE42', [('torso_front', (15, 70)), ('torso_back', (140, 70))]),
 }
+# Per-plate orientation overrides (staged as <part>_<tag>.stl so they never clash with the default orientation)
+PLATE_ORIENT = {
+ 'P4_torso_shells_PLA-fix': ('seamdown', {
+   'torso_front': (R(-math.pi / 2, [1, 0, 0]), 'seam face (rebate) down, dome up: outer skin self-supporting; build-plate-only tree support inside the cavity'),
+   'torso_back':  (R(math.pi / 2, [1, 0, 0]), 'seam face + 1.0 mm lip down, dome up: outer skin self-supporting; build-plate-only tree support inside the cavity; 5 mm brim')}),
+}
+# Per-object setting overrides {plate: {object-name-substring: {key: value}}}
+PLATE_OVER = json.loads(os.environ['PLATE_OVER']) if os.environ.get('PLATE_OVER') else {}
 SEL = [a for a in sys.argv[1:] if not a.startswith('-')] or [p for p in PLATES if not p.endswith('PLA-Matte') or p.startswith(('P4', 'P5'))]
 audit = json.load(open(D + '/mesh_audit.json')) if os.path.exists(D + '/mesh_audit.json') else {}
 for plate, (mat, proc, fil, col, items) in PLATES.items():
@@ -79,10 +87,11 @@ for plate, (mat, proc, fil, col, items) in PLATES.items():
         bodies = [b for b in m.split(only_watertight=False) if b.volume > 0.5]
         assert m.is_watertight and m.is_winding_consistent, part
         assert len(bodies) == 1 or part == 'coupon', (part, len(bodies))
-        T, why = ORIENT[part]; m.apply_transform(T); m.apply_translation(-m.bounds[0]); m.apply_translation([x, y, 0])
+        tag, ov = PLATE_ORIENT.get(plate, ('', {}))
+        T, why = ov.get(part, ORIENT[part]); m.apply_transform(T); m.apply_translation(-m.bounds[0]); m.apply_translation([x, y, 0])
         assert abs(m.volume - v0) < 0.01 and abs(m.bounds[0, 2]) < 1e-6
         assert m.bounds[1, 0] <= 251 and m.bounds[1, 1] <= 251 and m.bounds[1, 2] <= 250, (part, m.bounds)
-        m.export(f'{B.S}/{part}.stl')
+        m.export(f'{B.S}/{part}{"_" + tag if part in ov else ""}.stl')
         audit[part] = dict(plate=plate, material=mat, source_sha256=hashlib.sha256(open(f, 'rb').read()).hexdigest(), watertight=True,
                            solids=len(bodies), volume_cm3=round(v0 / 1000, 2), orientation=why, print_extents_mm=np.round(m.extents, 1).tolist(),
                            bed_bounds_mm=np.round(m.bounds, 1).tolist())
@@ -126,7 +135,7 @@ def set_ams_slot(name, slot):
 
 AMS_SLOT = {'P5_head_shells_PLA-fix': 3, 'P4_torso_shells_PLA-fix': 3}  # green PLA Basic in AMS A3
 if '--orient-only' in sys.argv: sys.exit(0)
-B.PLATES = {n: dict(files=[p + '.stl' for p, _ in items], proc=proc, fil=[fil], fid=1, colors={1: col}, over={})
+B.PLATES = {n: dict(files=[p + ('_' + PLATE_ORIENT[n][0] if p in PLATE_ORIENT.get(n, ('', {}))[1] else '') + '.stl' for p, _ in items], proc=proc, fil=[fil], fid=1, colors={1: col}, over=PLATE_OVER.get(n, {}))
             for n, (mat, proc, fil, col, items) in PLATES.items()}
 est = json.load(open(D + '/estimates.json')) if os.path.exists(D + '/estimates.json') else {}
 for n in SEL:

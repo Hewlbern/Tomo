@@ -38,11 +38,34 @@ The printed P4 torso halves do not click together either: same 0.30 mm closed-gr
 
 | File | Parts | Material (AMS) | Process | Time | Filament | Part / support |
 |---|---|---|---|---|---|---|
-| `P4_torso_shells_PLA-fix.3mf` | torso_front, torso_back | Bambu PLA Basic, green `#00AE42`, **AMS slot A3** | `Tomo shell PLA-Basic 0.20 4w 25gyroid tree35` (same as the P5 fix, `detect_thin_wall` on) | **4 h 35 m** | **104.5 g** | 81.8 / 22.8 g |
+| `P4_torso_shells_PLA-fix.3mf` | torso_front, torso_back | Bambu PLA Basic, green `#00AE42`, **AMS slot A3** | `Tomo shell PLA-Basic 0.16 4w 25gyroid bp-tree35` (seam-down, see the surface-finish note below) | **6 h 01 m** | **118.6 g** | 82.1 / 35.4 g |
 
 Kit path: `/workspace/tomo_print_kit/P4_torso_shells_PLA-fix.3mf` (plus `.gcode`, `_preview.png`, `_top.png`,
 `_seam_old_vs_new.png`, `_seam_toolpaths.png`). Reprint **both** halves: a new front does not take the old 1.2 mm lip.
 The original 1-wall / 10 % P4 was 4 h 04 m, 82.0 g.
+
+### Surface finish fix (5 Dec 2026, P4 only)
+
+The printed torso came out rough and jagged on the outside. Causes, from the old P4 3MF/gcode:
+1. **Dome-down orientation put the visible outer skin on tree supports.** Support contacts on the outer skin: back 3266,
+   front 1132 points (z 0.2 to 35.8 mm), including rings around the lightening windows. The first P4-fix slice was still
+   dome-down (back 3213, front 1065), so it would have scarred the same way.
+2. Supports were allowed to grow from the model, so they also landed on the curved skin and the lower window edges.
+3. The light shell profile made the support-facing skin thin: 1 wall, 2 top / 2 bottom layers, 10 % gyroid.
+4. Outer wall at 200 mm/s and 0.20 mm layers on steep curves gave visible stair-stepping. The aligned seam ran down the visible curve.
+
+Changes in the slice (no SCAD change needed):
+- **Seam-down / dome-up** for both halves (per-plate override in `prepare.py`): the outer skin is self-supporting.
+- `Tomo shell PLA-Basic 0.16 4w 25gyroid bp-tree35`: 0.16 mm layers, supports **from the build plate only**
+  (they land on the plate or the hidden inner face), 3 interface layers at 0.2 mm top Z gap, outer wall 120 mm/s with
+  overhang slowdown on, seam at the **back** (the hidden edge), 6 top / 5 bottom layers, 4 walls, 25 % gyroid, detect_thin_wall, 5 mm brim.
+- Result: outer-skin contacts are down to back 53 and front 54. They sit on the neck-opening rim at the dome top (under the head),
+  the shoulder hinge-ear faces (under the arms) and two back side-window roofs. The windows themselves no longer get supports. Image:
+  `renders/P4_torso_shells_PLA-fix_support_contact_before_after.png`.
+- Trade-off: the back half's 1.0 mm lip is on the bed, so the outer 1.55 mm of its land prints as a short overhang at z 1.0
+  (overhang wall, slow, full fan). That face sits inside the joint. A small droop there only lands on the 0.4 mm axial gap. Supports cannot fit under a 0.8 mm gap.
+- Time 6 h 01 m vs 4 h 35 m for the dome-down 0.20 mm slice (support 35.4 g, all on the inside).
+
 
 
 ## Update 4 Dec 2026: P5 head-seam reprint (do not start the print from this kit)

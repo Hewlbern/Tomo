@@ -68,6 +68,7 @@ PLATES = {  # name: (material, process, filament profile, colour, [(part, (x, y)
  'P4_torso_shells_PLA-Matte': ('Bambu PLA Matte', P_SHELL, PLA, '#6FA84A', [('torso_front', (15, 70)), ('torso_back', (140, 70))]),
  'P5_head_shells_PLA-Matte':  ('Bambu PLA Matte', P_SHELL, PLA, '#6FA84A', [('head_front', (20, 90)), ('head_back', (140, 90))]),
  'P5_head_shells_PLA-fix':    ('Bambu PLA Basic', P_SHELL_FIX, PLA_BASIC, '#00AE42', [('head_front', (20, 90)), ('head_back', (140, 90))]),
+ 'P4_torso_shells_PLA-fix':   ('Bambu PLA Basic', P_SHELL_FIX, PLA_BASIC, '#00AE42', [('torso_front', (15, 70)), ('torso_back', (140, 70))]),
 }
 SEL = [a for a in sys.argv[1:] if not a.startswith('-')] or [p for p in PLATES if not p.endswith('PLA-Matte') or p.startswith(('P4', 'P5'))]
 audit = json.load(open(D + '/mesh_audit.json')) if os.path.exists(D + '/mesh_audit.json') else {}
@@ -123,7 +124,7 @@ def set_ams_slot(name, slot):
         assert n == 1, n
         open(gp, 'w').write(g)
 
-AMS_SLOT = {'P5_head_shells_PLA-fix': 3}  # green PLA Basic in AMS A3
+AMS_SLOT = {'P5_head_shells_PLA-fix': 3, 'P4_torso_shells_PLA-fix': 3}  # green PLA Basic in AMS A3
 if '--orient-only' in sys.argv: sys.exit(0)
 B.PLATES = {n: dict(files=[p + '.stl' for p, _ in items], proc=proc, fil=[fil], fid=1, colors={1: col}, over={})
             for n, (mat, proc, fil, col, items) in PLATES.items()}

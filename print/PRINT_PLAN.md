@@ -31,6 +31,20 @@ files are superseded; they stay in the kit in case PETG is wanted later. Each ne
 `_top.png` next to it.
 
 
+## Update 5 Dec 2026: P4 torso-seam reprint (do not start the print from this kit)
+
+The printed P4 torso halves do not click together either: same 0.30 mm closed-groove lands, same dropped front rim.
+`seam_male_torso` / `seam_fem_torso` now use the head's inner rebate (details: `print/TORSO_SEAM.md`).
+
+| File | Parts | Material (AMS) | Process | Time | Filament | Part / support |
+|---|---|---|---|---|---|---|
+| `P4_torso_shells_PLA-fix.3mf` | torso_front, torso_back | Bambu PLA Basic, green `#00AE42`, **AMS slot A3** | `Tomo shell PLA-Basic 0.20 4w 25gyroid tree35` (same as the P5 fix, `detect_thin_wall` on) | **4 h 35 m** | **104.5 g** | 81.8 / 22.8 g |
+
+Kit path: `/workspace/tomo_print_kit/P4_torso_shells_PLA-fix.3mf` (plus `.gcode`, `_preview.png`, `_top.png`,
+`_seam_old_vs_new.png`, `_seam_toolpaths.png`). Reprint **both** halves: a new front does not take the old 1.2 mm lip.
+The original 1-wall / 10 % P4 was 4 h 04 m, 82.0 g.
+
+
 ## Update 4 Dec 2026: P5 head-seam reprint (do not start the print from this kit)
 
 The printed `P5_head_shells_PLA-Matte` halves do not close. The closed mid-wall groove left 0.30 mm lands,
@@ -51,9 +65,7 @@ CAD cross-section of the old groove vs the new rebate: `print/seam_old_vs_new.pn
 Orientation is unchanged (dome down, seam up). Heavier than the original 1-wall / 10 % P5 (1 h 58 m, 38.5 g)
 because this plate uses the structural P1/P2 settings.
 
-The torso uses the same closed-groove numbers (0.30 mm lands). P4's gcode also dropped the front rim in the
-groove band, but the four bosses still meet and Mike reported no fit complaint. The torso CAD and 3MF were
-**not** changed; do not reprint P4 unless a flush skin joint is wanted later.
+The torso used the same closed-groove numbers (0.30 mm lands); it is fixed in the 5 Dec update above.
 
 ### PLA cautions for the mechanical parts
 

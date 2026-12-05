@@ -338,12 +338,12 @@
   ]
  },
  "torso_front": {
-  "plate": "P4_torso_shells_PLA-Matte",
-  "material": "Bambu PLA Matte",
-  "source_sha256": "5d7080f64996cf1ccda98ac910d52431b358964978cff27b7b79b029f809b14c",
+  "plate": "P4_torso_shells_PLA-fix",
+  "material": "Bambu PLA Basic",
+  "source_sha256": "ef6e92b9eed4c2712421b807e03cb7612adc9e6fda10d7dad20895740cc15177",
   "watertight": true,
   "solids": 1,
-  "volume_cm3": 39.03,
+  "volume_cm3": 39.13,
   "orientation": "dome down, seam face (female groove) up; tree support only under the low outer curve near the bed",
   "print_extents_mm": [
    107.5,
@@ -364,17 +364,17 @@
   ]
  },
  "torso_back": {
-  "plate": "P4_torso_shells_PLA-Matte",
-  "material": "Bambu PLA Matte",
-  "source_sha256": "f0c12ca03b7c6a31556da9eeb9516d94f976d0a357d7fe2458594da6739b7d5c",
+  "plate": "P4_torso_shells_PLA-fix",
+  "material": "Bambu PLA Basic",
+  "source_sha256": "525c03503065fcb842fed4c03c517c7edd032b58469f8c28d2ebf3e7e1ee0e02",
   "watertight": true,
   "solids": 1,
-  "volume_cm3": 33.94,
+  "volume_cm3": 33.75,
   "orientation": "dome down, seam face + male lip up; tree support only under the low outer curve",
   "print_extents_mm": [
    92.0,
    97.9,
-   47.2
+   47.0
   ],
   "bed_bounds_mm": [
    [
@@ -385,7 +385,7 @@
    [
     232.0,
     167.9,
-    47.2
+    47.0
    ]
   ]
  },

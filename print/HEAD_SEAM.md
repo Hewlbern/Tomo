@@ -67,3 +67,12 @@ The lip can sit in the recessed front wall without hitting the floor (~**0.25 mm
 bosses still meet and will hold the halves; expect a **~1.45 mm gap at the outer skin**. Optional: glue the
 lip to that recessed face and fill the skin gap (or hide it under fur). A reprint of at least the front
 from `P5_head_shells_PLA-fix.3mf` is needed for a proper flush joint.
+
+## Known issue found 5 Dec 2026: head boss faces 1.4 mm apart
+
+The head rebate cut (`seam_fem_head`, `head_ribbon(H_LAND, 30)`) is 30 mm deep, so it also trims the four
+`head_front` screw bosses back to y = −1.4 mm, while the `head_back` bosses end at y = 0. With the skins closed
+on the outer land, each boss pair has a **1.4 mm gap**; tightening the M2.5 screws would pull on the bosses
+instead of clamping face to face. The torso rebate was cut only through the wall band (0.85 … 2.45 mm from
+the skin) to avoid this. The same change on the head (`head_ribbon(H_LAND, 2.4-H_LAND+0.05)`) would restore
+the boss faces; it has **not** been applied yet. Check this before printing `P5_head_shells_PLA-fix.3mf`.

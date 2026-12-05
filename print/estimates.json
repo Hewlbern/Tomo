@@ -54,9 +54,15 @@
   "warnings": ""
  },
  "P5_head_shells_PLA-fix": {
-  "seconds": 7767,
+  "seconds": 7765,
   "hours": 2.16,
   "grams": 48.5,
+  "warnings": ""
+ },
+ "P4_torso_shells_PLA-fix": {
+  "seconds": 16494,
+  "hours": 4.58,
+  "grams": 104.5,
   "warnings": ""
  }
 }

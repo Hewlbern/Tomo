@@ -68,11 +68,23 @@ bosses still meet and will hold the halves; expect a **~1.45 mm gap at the outer
 lip to that recessed face and fill the skin gap (or hide it under fur). A reprint of at least the front
 from `P5_head_shells_PLA-fix.3mf` is needed for a proper flush joint.
 
-## Known issue found 5 Dec 2026: head boss faces 1.4 mm apart
+## Boss fix (5 Dec 2026): head boss faces meet again
 
-The head rebate cut (`seam_fem_head`, `head_ribbon(H_LAND, 30)`) is 30 mm deep, so it also trims the four
-`head_front` screw bosses back to y = −1.4 mm, while the `head_back` bosses end at y = 0. With the skins closed
-on the outer land, each boss pair has a **1.4 mm gap**; tightening the M2.5 screws would pull on the bosses
-instead of clamping face to face. The torso rebate was cut only through the wall band (0.85 … 2.45 mm from
-the skin) to avoid this. The same change on the head (`head_ribbon(H_LAND, 2.4-H_LAND+0.05)`) would restore
-the boss faces; it has **not** been applied yet. Check this before printing `P5_head_shells_PLA-fix.3mf`.
+The first head rebate cut (`head_ribbon(H_LAND, 30)`) was 30 mm deep and trimmed the four `head_front` screw
+bosses back to y = −1.4 mm, leaving a 1.4 mm gap to the `head_back` boss faces. The cut is now limited to the
+wall band (`H_REB_W = 2.4 − 0.85 + 0.05`, i.e. 0.85 … 2.45 mm from the skin), as on the torso.
+
+| Check (58 stations, 56 with lip) | 30 mm cut | wall-band cut |
+|---|---|---|
+| Front boss faces (±32, z 106; ±27, z 136) | end at y = −1.4 | reach y = 0, meet the back bosses face to face (94–100 % solid ring round the hole on both faces) |
+| head_front volume | 15.28 cm³ | 15.59 cm³ (7 windows) |
+| Overlap front ∩ back | 0 | 0 |
+| Outer land | 0.850–0.960 mm | 0.850–0.960 mm |
+| Side clearance | 0.350–0.395 mm | 0.350–0.395 mm |
+| Axial clearance | 0.400 mm | 0.400 mm |
+| Lip inner face to front material | open | 0.41–1.60 mm at 14 stations (bosses), open elsewhere |
+| Front wall < 0.42 mm in any print layer | 0 | 0 (back: only the chamfered lip tip's top 0.05 mm) |
+
+The posed test copies in `check/` were re-exported from this SCAD, so the sweep self-check is back to
+0.0009 mm (it flagged 1.15 mm against the old head geometry). assembly_check, sim_v01 (no rigid overlaps,
+static_ok) and fit_audit (0 fails) pass.

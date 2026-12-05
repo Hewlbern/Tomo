@@ -485,9 +485,9 @@
   },
   "head_front": {
    "windows": 7,
-   "volume_before_mm3": 18068.0,
-   "volume_after_mm3": 15281.0,
-   "removed_pct": 15.4,
+   "volume_before_mm3": 18380.0,
+   "volume_after_mm3": 15592.0,
+   "removed_pct": 15.2,
    "list": [
     {
      "psi": 218.571,

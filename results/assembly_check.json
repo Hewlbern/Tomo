@@ -177,7 +177,7 @@
     48.6
    ],
    "fits_256_bed": true,
-   "volume_cm3": 15.28,
+   "volume_cm3": 15.59,
    "loose_islands": [],
    "pass": true
   },
@@ -367,12 +367,12 @@
   },
   "paw_pad_L_on_arm": {
    "overlap_mm3": 0.0,
-   "pad_points_within_0p3mm_of_arm": 0.439,
+   "pad_points_within_0p3mm_of_arm": 0.431,
    "pass": true
   },
   "paw_pad_R_on_arm": {
    "overlap_mm3": 0.0,
-   "pad_points_within_0p3mm_of_arm": 0.426,
+   "pad_points_within_0p3mm_of_arm": 0.424,
    "pass": true
   }
  },

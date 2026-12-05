@@ -68,7 +68,7 @@
    10,
    0,
    0,
-   0.6921
+   0.0009
   ],
   [
    "head_front",
@@ -76,7 +76,7 @@
    10,
    0,
    0,
-   1.1502
+   0.0009
   ],
   [
    "neck_turret",
@@ -99,7 +99,7 @@
   "poses": 537,
   "pair_tests": 155730,
   "aabb_passed_to_boolean": 29984,
-  "seconds": 376.8,
+  "seconds": 299.7,
   "head_yaw_range": [
    -50,
    50,
@@ -822,7 +822,7 @@
   },
   "t6": {
    "head_to_turret": 0.6,
-   "head_to_collar": 5.77,
+   "head_to_collar": 5.63,
    "camera_to_tilt_servo": 33.95,
    "head_to_tilt_servo": 1.5
   },

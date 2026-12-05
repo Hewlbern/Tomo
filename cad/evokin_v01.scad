@@ -192,8 +192,6 @@ module horn_env() {                     // ASSUMED typical; sits on the boss
 LIP_IN=0.55; LIP_W=1.30; LIP_H=1.20;
 module torso_ribbon(inset, thick) difference(){ tegg(inset); tegg(inset+thick); }
 module head_ribbon(inset, thick) difference(){ hegg(inset); hegg(inset+thick); }
-module seam_male_torso() intersection(){ torso_ribbon(LIP_IN, LIP_W); translate([-80,-LIP_H,-5]) cube([160,LIP_H,160]); body_region(); }
-module seam_fem_torso()  intersection(){ torso_ribbon(LIP_IN-SEAM_LIP_CLR, LIP_W+2*SEAM_LIP_CLR); translate([-80,-(LIP_H+SEAM_LIP_CLR),-5]) cube([160,LIP_H+SEAM_LIP_CLR+0.2,160]); body_region(); }
 /* Head seam fix (Dec 2026): the closed groove split the 2.4 mm wall into a 0.30 mm outer land + 1.8 mm groove + 0.30 mm
    inner land. Both lands are thinner than one 0.42 mm extrusion, so the slicer (detect_thin_wall off) dropped them and the
    printed front half had NO groove: the lip bottomed on the solid wall 1.45 mm below the seam and held the seam ~1.2 mm open.
@@ -213,6 +211,25 @@ module seam_fem_head() union(){
   // 45 deg chamfer on the rebate mouth (outer land inner edge)
   for(i=[0:4]) let(c=H_CH*(i+0.5)/5) intersection(){ head_ribbon(H_LAND-c, 30);
      translate([-80,-H_CH+H_CH*i/5,-5]) cube([160,H_CH/5+0.001,200]); cap_region(); }
+}
+/* Torso seam fix (Dec 2026): same closed-groove problem as the head (0.30 mm lands dropped by the slicer; P4 front rim
+   missing in the groove band). Same inner REBATE: T_LAND solid outer land on torso_front, rebate open to the inside,
+   lip on torso_back, 0.35 mm side clearance, 0.40 mm axial gap, 45 deg lead-in chamfers.
+   Unlike the head's 30 mm-deep rebate cut, the torso rebate only removes the WALL band (T_LAND .. tw+0.05 from the skin),
+   so screw bosses, tray-tab blocks and other internal features on torso_front still reach the seam plane y=0. */
+T_LAND=0.85; T_CLR=0.35; T_LIP_W=0.85; T_LIP_H=1.00; T_REB_D=1.40; T_CH=0.30; T_REB_W=tw-T_LAND+0.05;
+module seam_male_torso() union(){
+  intersection(){ torso_ribbon(T_LAND+T_CLR, T_LIP_W); translate([-80,-(T_LIP_H-T_CH),-5]) cube([160,T_LIP_H-T_CH,160]); body_region(); }
+  // 45 deg tip chamfer inside T_LIP_H (axial gap stays T_REB_D-T_LIP_H = 0.40)
+  for(i=[0:4]) let(c=T_CH*(4-i+0.5)/5) intersection(){ torso_ribbon(T_LAND+T_CLR+c, T_LIP_W-2*c);
+     translate([-80,-T_LIP_H+T_CH*i/5,-5]) cube([160,T_CH/5+0.001,160]); body_region(); }
+}
+module seam_fem_torso() union(){
+  // rebate: wall band inboard of the outer land, open to the inside face of the wall
+  intersection(){ torso_ribbon(T_LAND, T_REB_W); translate([-80,-T_REB_D,-5]) cube([160,T_REB_D+0.2,160]); body_region(); }
+  // 45 deg lead-in chamfer on the inner edge of the outer land at the mouth
+  for(i=[0:4]) let(c=T_CH*(i+0.5)/5) intersection(){ torso_ribbon(T_LAND-c, T_REB_W+c);
+     translate([-80,-T_CH+T_CH*i/5,-5]) cube([160,T_CH/5+0.001,160]); body_region(); }
 }
 module seam_chamfer_torso() intersection(){ difference(){ tegg(-SEAM_CHAMFER); tegg(0); } translate([-80,-0.5,-5]) cube([160,1.0,160]); body_region(); }
 module seam_chamfer_head()  intersection(){ difference(){ hegg(-SEAM_CHAMFER); hegg(0); } translate([-80,-0.5,-5]) cube([160,1.0,200]); cap_region(); }
